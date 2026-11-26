@@ -1,0 +1,3185 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HONDA-OSAMU STUDIO // Font Awesome Icon &amp; PWA Studio (V20.0)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link id="faStylesheet" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #020617;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(29, 78, 216, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(6, 182, 212, 0.16) 0%, transparent 45%),
+        linear-gradient(rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      box-shadow: 0 8px 32px rgba(2, 6, 23, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .neon-glow {
+      box-shadow: 0 0 24px rgba(29, 78, 216, 0.45), 0 0 44px rgba(6, 182, 212, 0.15);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(30, 41, 59, 0.9);
+      height: 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #3b82f6;
+      border: 2px solid #e0f2fe;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.9);
+      cursor: pointer;
+    }
+
+    .checker-bg {
+      background-color: #0f172a;
+      background-image: 
+        linear-gradient(45deg, #1e293b 25%, transparent 25%), 
+        linear-gradient(-45deg, #1e293b 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #1e293b 75%), 
+        linear-gradient(-45deg, transparent 75%, #1e293b 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+
+    .broken-icon-hidden {
+      display: none !important;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb { background: #1d4ed8; border-radius: 999px; }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        overflow: visible !important;
+        height: auto !important;
+      }
+      main, header, #toast, .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+        width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .print-scroll-expand,
+      .print-scroll-expand * {
+        max-height: none !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      pre.print-code-box {
+        white-space: pre-wrap !important;
+        word-break: break-all !important;
+        overflow: visible !important;
+        max-height: none !important;
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+    .print-only { display: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+
+  <header class="sticky top-0 z-40 glass-panel border-b border-blue-500/30 px-3 py-2.5 sm:px-6">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-blue-700 flex items-center justify-center text-white shadow-lg shadow-blue-600/40 border border-cyan-400/40 shrink-0">
+          <i class="fa-solid fa-code text-base"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h1 class="text-sm sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-white via-blue-200 to-cyan-300 bg-clip-text text-transparent">
+              HONDA-OSAMU STUDIO
+            </h1>
+            <span class="px-2 py-0.5 text-[9px] font-mono font-bold uppercase bg-blue-950 text-cyan-300 border border-cyan-500/40 rounded-full">
+              V20.0 OMEGA MAX
+            </span>
+          </div>
+          <p class="text-[11px] font-mono font-semibold text-cyan-300/90">
+            Font Awesome Icon &amp; PWA Studio <span class="text-slate-400 font-normal hidden sm:inline">// 単体・ボタン・PWA完全中心同期・ガチャ＆除外・CSSアニメ・PDF全設定展開</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 flex-wrap sm:flex-nowrap">
+        <button id="gachaBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-blue-900/80 text-cyan-300 border border-blue-500/30 text-xs font-semibold transition active:scale-95 flex items-center gap-1 shrink-0" title="お楽しみガチャ（正常アイコンのみ対象）">
+          <i class="fa-solid fa-dice"></i>
+          <span>ガチャ</span>
+        </button>
+        <button id="shareApiBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-400/40 text-xs font-bold transition active:scale-95 flex items-center gap-1 shrink-0" title="画像＋データURI文字列共有">
+          <i class="fa-solid fa-share-nodes"></i>
+          <span>Web共有</span>
+        </button>
+        <button id="pdfExportBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white border border-purple-400/40 text-xs font-bold transition active:scale-95 flex items-center gap-1 shrink-0" title="PDFレポート出力（全コード・全設定展開）">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>PDF出力</span>
+        </button>
+        <button id="resetBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600/40 text-xs font-semibold transition active:scale-95 flex items-center gap-1 shrink-0" title="リセット">
+          <i class="fa-solid fa-rotate-left"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+
+    <!-- 左カラム（4列）：Font Awesome フリー最大量フルカタログ -->
+    <section class="lg:col-span-4 glass-panel rounded-2xl p-4 flex flex-col gap-3.5 h-fit">
+      <div class="space-y-1 pb-2 border-b border-slate-800/90">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-cyan-300 flex items-center gap-1">
+            <i class="fa-solid fa-signature text-blue-400"></i> アプリ名 (Android対策)
+          </span>
+          <span id="appNameCount" class="font-mono font-bold text-emerald-400">11 / 12</span>
+        </div>
+        <div class="flex gap-1.5">
+          <input
+            id="appNameInput"
+            type="text"
+            maxlength="12"
+            value="HondaStudio"
+            placeholder="最大12文字 (空欄可)"
+            class="flex-1 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-blue-500/30 text-xs font-bold text-white focus:outline-none focus:border-cyan-400"
+          />
+          <button id="clearAppNameBtn" type="button" title="タイトル全消し" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-900/70 text-slate-300 hover:text-rose-200 border border-slate-700 text-xs font-bold transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-1 flex-wrap">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+          <i class="fa-solid fa-icons text-blue-400"></i>
+          1. 全FAカタログ (<span id="iconCountLabel">0</span>/<span id="iconTotalLabel">0</span>種)
+        </h2>
+        <div class="flex items-center gap-1 flex-wrap">
+          <span id="selectedBadge" class="text-[11px] font-mono bg-blue-950 text-blue-300 px-2 py-0.5 rounded-lg border border-blue-500/30 truncate max-w-[105px]">
+            fa-code
+          </span>
+          <button id="hideCurrentIconBtn" type="button" title="選択して除外（選択中アイコンを非表示にする）" class="px-1.5 py-0.5 rounded-lg bg-slate-800 hover:bg-rose-900/80 text-slate-300 hover:text-rose-200 border border-slate-700 text-[10px] font-mono transition">
+            選択を除外
+          </button>
+          <button id="bulkExcludeBrokenCatalogBtn" type="button" title="検知された描画不能グリフと表示中の不良グリフをまとめて除外（hiddenIconsへ追加）します" class="px-1.5 py-0.5 rounded-lg bg-rose-900/80 hover:bg-rose-700 text-rose-100 border border-rose-400/50 text-[10px] font-mono font-bold transition">
+            一斉除外 (検知:<span id="catalogBrokenCount">0</span> / 除外:<span id="catalogExcludedCount">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- ガチャ対象・一括除外トグルコントロールバー -->
+      <div class="bg-slate-950/90 p-2 rounded-xl border border-cyan-500/30 space-y-1.5 text-[10px]">
+        <div class="flex items-center justify-between gap-1.5 flex-wrap">
+          <span class="font-bold text-cyan-300 flex items-center gap-1">
+            <i class="fa-solid fa-wand-sparkles text-blue-400"></i> お楽しみガチャ枠:
+          </span>
+          <div class="flex items-center gap-1 bg-slate-900 p-0.5 rounded-lg border border-slate-700">
+            <button type="button" data-gacha-slot="1" class="gacha-slot-btn px-2 py-0.5 rounded bg-blue-700 text-white font-bold transition">1つ目</button>
+            <button type="button" data-gacha-slot="2" class="gacha-slot-btn px-2 py-0.5 rounded text-slate-300 hover:text-white transition">2つ目</button>
+            <button type="button" data-gacha-slot="both" class="gacha-slot-btn px-2 py-0.5 rounded text-cyan-300 hover:text-white transition">両方同時</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-1.5 pt-1 border-t border-slate-800/80">
+          <span class="text-[9px] font-mono text-emerald-300 flex items-center gap-1">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>除外＆不良除外ガチャ有効 (除外:<span id="gachaExcludedCount">0</span>件 / 不良:<span id="brokenIconCountLabel">0</span>件)</span>
+          </span>
+          <button
+            id="toggleHideBrokenBtn"
+            type="button"
+            aria-pressed="false"
+            class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-amber-900/80 text-amber-300 border border-amber-500/40 text-[9px] font-bold transition"
+            title="押すと描画不能グリフを表示欄から一括非表示、もう一度押すと解除します"
+          >
+            <i class="fa-solid fa-eye-slash mr-0.5"></i>
+            <span id="toggleHideBrokenLabel">読込不良を一括非表示</span>
+          </button>
+        </div>
+        <div class="flex items-center justify-between gap-1.5 pt-1 border-t border-slate-800/80">
+          <span class="text-[9px] font-mono text-rose-300 flex items-center gap-1">
+            <i class="fa-solid fa-ban"></i>
+            <span>全体読込不良を除外 (除外済: <span id="statusExcludedCount">0</span>件)</span>
+          </span>
+          <button
+            id="excludeAllBrokenBtn"
+            type="button"
+            class="px-2 py-0.5 rounded-lg bg-rose-900/80 hover:bg-rose-700 text-rose-100 border border-rose-400/50 text-[9px] font-bold transition active:scale-95 flex items-center gap-1"
+            title="検知した描画不能アイコンを確実に除外リストへ追加し、表示とガチャから除外します"
+          >
+            <i class="fa-solid fa-broom"></i>
+            <span>全体読込不良を除外 (<span id="excludeAllBrokenCount">0</span>)</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="catalogSlotBar" class="hidden flex items-center justify-between gap-1.5 bg-slate-950/90 px-2.5 py-1.5 rounded-xl border border-cyan-500/40 text-[10px]">
+        <span class="font-bold text-cyan-300 flex items-center gap-1">
+          <i class="fa-solid fa-layer-group text-blue-400"></i> カタログ選択先:
+        </span>
+        <div class="flex items-center gap-1 bg-slate-900 p-0.5 rounded-lg border border-slate-700">
+          <button type="button" data-fa-slot="1" class="fa-slot-btn px-2 py-0.5 rounded bg-blue-700 text-white font-bold transition">1つ目 (左/基準)</button>
+          <button type="button" data-fa-slot="2" class="fa-slot-btn px-2 py-0.5 rounded text-slate-300 hover:text-white transition">2つ目 (右/重ね)</button>
+        </div>
+      </div>
+
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+        <input
+          id="iconSearch"
+          type="text"
+          placeholder="日英アイコン検索 (竜, ドラゴン, 星, 保存, カギ, python, star...)"
+          class="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-950/90 border border-blue-500/30 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+        />
+        <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs">
+          <i class="fa-solid fa-circle-xmark"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1 overflow-x-auto pb-1 text-[11px]">
+        <button type="button" data-cat="all" class="cat-tab shrink-0 px-2.5 py-1 rounded-lg bg-blue-700 text-white font-bold transition">すべて</button>
+        <button type="button" data-cat="dev" class="cat-tab shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">開発/言語</button>
+        <button type="button" data-cat="brand" class="cat-tab shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">ブランド/企業</button>
+        <button type="button" data-cat="regular" class="cat-tab shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">Regular線画</button>
+        <button type="button" data-cat="biz" class="cat-tab shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">事務/書類</button>
+        <button type="button" data-cat="creature" class="cat-tab shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">動物/龍</button>
+        <button type="button" data-cat="iot" class="cat-tab shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">IoT/宇宙</button>
+        <button type="button" data-cat="ui" class="cat-tab shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">UI/メディア</button>
+      </div>
+
+      <div id="iconGridScroll" class="max-h-[300px] overflow-y-auto pr-1 space-y-2">
+        <div id="iconGrid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-4 gap-1.5"></div>
+        <button id="loadMoreIconsBtn" type="button" class="hidden w-full py-1.5 rounded-xl bg-slate-800 hover:bg-blue-900/70 text-cyan-300 border border-blue-500/30 text-[11px] font-bold transition">
+          さらに表示する
+        </button>
+      </div>
+
+      <div class="pt-2 border-t border-slate-800/90 space-y-1.5">
+        <div class="flex items-center justify-between text-[11px]">
+          <span class="font-semibold text-slate-400">カスタムクラス直打ち (全FA対応)</span>
+          <button id="restoreHiddenIconsBtn" type="button" class="hidden text-[10px] font-mono text-amber-300 hover:underline">
+            除外解除 (<span id="hiddenCountLabel">0</span>)
+          </button>
+        </div>
+        <div class="flex gap-1.5">
+          <input id="customClassInput" type="text" value="fa-solid fa-code" class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950/90 border border-slate-700 text-[11px] font-mono text-blue-200 focus:outline-none" />
+          <button id="applyCustomBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 text-white text-[11px] font-bold">適用</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 中央カラム（4列）：ステージ＆変形＆#カラーパレット -->
+    <section class="lg:col-span-4 flex flex-col gap-4">
+      <div class="glass-panel rounded-2xl p-4 neon-glow flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-display text-blue-400"></i> 2. ライブステージ
+          </h2>
+          <div class="flex bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-[11px] font-semibold">
+            <button type="button" data-stage="icon" class="stage-tab px-2 py-0.5 rounded-md bg-blue-700 text-white transition">単体</button>
+            <button type="button" data-stage="button" class="stage-tab px-2 py-0.5 rounded-md text-slate-400 hover:text-white transition">ボタン</button>
+            <button type="button" data-stage="pwa" class="stage-tab px-2 py-0.5 rounded-md text-slate-400 hover:text-white transition">PWA実機</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] bg-slate-950/80 px-2.5 py-1.5 rounded-xl border border-slate-800">
+          <label class="flex items-center gap-1.5 cursor-pointer text-cyan-300 font-semibold select-none">
+            <input id="transparentBgToggle" type="checkbox" class="rounded accent-cyan-400" />
+            <span>背景透過 (通常/CSS/ボタン)</span>
+          </label>
+          <div class="flex items-center gap-1">
+            <span class="text-[10px] text-slate-400">形状:</span>
+            <select id="badgeShapeSelect" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-0.5 text-[10px] font-mono text-white focus:outline-none focus:border-cyan-400">
+              <option value="rounded-sq">角丸四角</option>
+              <option value="circle">丸(円形)</option>
+              <option value="pill">ピル型</option>
+              <option value="sharp">シャープ角</option>
+              <option value="frameless">枠なし</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="relative rounded-2xl checker-bg border border-blue-500/30 min-h-[210px] flex flex-col items-center justify-center p-4 overflow-hidden">
+          <div id="stageIconView" class="w-full flex flex-col items-center justify-center gap-2">
+            <div id="previewBadgeBox" class="relative w-28 h-28 flex items-center justify-center shadow-2xl transition-all duration-150" style="background-color: #1d4ed8; border-radius: 24px;">
+              <i id="previewIconEl" class="fa-solid fa-code text-white text-5xl leading-none transition-transform duration-150"></i>
+              <i id="previewOverlayIconEl" class="hidden fa-solid fa-bolt text-cyan-300 text-2xl leading-none absolute inset-0 flex items-center justify-center transition-transform duration-150 pointer-events-none"></i>
+            </div>
+            <span id="transformReadout" class="text-[10px] font-mono text-cyan-300 bg-slate-950/80 px-2 py-0.5 rounded-full border border-cyan-500/30">
+              rotate(0deg) scale(1, 1)
+            </span>
+          </div>
+
+          <div id="stageButtonView" class="hidden w-full flex flex-col items-center gap-2.5">
+            <div class="flex items-center gap-1 bg-slate-950/90 p-1 rounded-lg border border-slate-800 text-[10px]">
+              <button type="button" data-btn-width="auto" class="btn-width-tab px-2 py-0.5 rounded bg-blue-700 text-white font-bold transition">文字幅に合わせる</button>
+              <button type="button" data-btn-width="full" class="btn-width-tab px-2 py-0.5 rounded text-slate-400 hover:text-white transition">100%幅</button>
+            </div>
+            <button id="liveHtmlButton" type="button" class="py-2.5 px-4 rounded-xl font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition" style="background-color: #1d4ed8; color: #ffffff;">
+              <span id="liveBtnIconStage" class="relative inline-flex items-center justify-center w-6 h-6 shrink-0">
+                <i id="liveBtnIcon" class="fa-solid fa-code leading-none"></i>
+                <i id="liveBtnOverlayIcon" class="hidden fa-solid fa-bolt absolute inset-0 flex items-center justify-center leading-none text-cyan-300 pointer-events-none"></i>
+              </span>
+              <span id="liveBtnText">DEPLOY SYSTEM</span>
+            </button>
+            <input id="buttonLabelInput" type="text" value="DEPLOY SYSTEM" placeholder="ボタンテキスト..." class="w-full px-2.5 py-1 rounded-lg bg-slate-950/90 border border-slate-700 text-[11px] text-center text-white focus:outline-none" />
+          </div>
+
+          <div id="stagePwaView" class="hidden w-full flex flex-col items-center gap-2.5">
+            <div class="flex items-center gap-4">
+              <div class="flex flex-col items-center gap-1">
+                <img id="pwaPreviewSquare" alt="Square" class="w-16 h-16 rounded-2xl shadow-lg border border-white/15" />
+                <span class="text-[9px] font-mono text-slate-300">512px原画</span>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <div class="w-16 h-16 rounded-full overflow-hidden shadow-xl ring-2 ring-cyan-400/50">
+                  <img id="pwaPreviewCircle" alt="Circle" class="w-full h-full object-cover" />
+                </div>
+                <span class="text-[9px] font-mono text-cyan-300">Android丸</span>
+              </div>
+            </div>
+
+            <div class="w-full bg-slate-950/90 px-3 py-2 rounded-xl border border-cyan-500/40 space-y-1">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="font-bold text-cyan-300">PWA専用サイズ (上限86%・縮小のみ)</span>
+                <span id="stagePwaScaleValue" class="font-mono font-bold text-emerald-300">86%</span>
+              </div>
+              <input id="stagePwaScaleSlider" type="range" min="30" max="86" value="86" class="w-full" />
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-950/85 p-2.5 rounded-xl border border-blue-500/25 space-y-2 text-[10px]">
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-1.5 cursor-pointer font-bold text-cyan-300 select-none">
+              <input id="dualFaCheckbox" type="checkbox" class="rounded accent-cyan-400" />
+              <span>2つ選択して重ねる (単体・ボタン・PWA画像出力すべて連動)</span>
+            </label>
+            <button id="dualCenterResetBtn" type="button" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-500/30 text-[9px] font-mono transition" title="1つ目と2つ目の中心をピッタリ合わせる">
+              中心揃え(0,0)
+            </button>
+          </div>
+
+          <div id="dualFaSettingsBox" class="hidden space-y-2 pt-1.5 border-t border-slate-800">
+            <div class="grid grid-cols-2 gap-1.5">
+              <div id="dualCard1" data-fa-slot="1" class="fa-slot-card cursor-pointer bg-blue-950/60 p-2 rounded-lg border-2 border-cyan-400 space-y-1.5 transition">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[9px] text-cyan-200 font-bold">◀ 1つ目 (左/基準)</span>
+                  <span id="dualSlot1Badge" class="px-1.5 py-0.2 rounded bg-cyan-500 text-slate-950 font-bold text-[8px]">編集中</span>
+                </div>
+                <div class="flex items-center gap-1 text-[9px] font-mono text-slate-200 truncate">
+                  <i id="dualMiniIcon1" class="fa-solid fa-code"></i>
+                  <span id="dualName1" class="truncate">fa-code</span>
+                </div>
+                <div class="flex items-center justify-between text-[9px] text-slate-300">
+                  <span>サイズ</span>
+                  <span id="icon1ScaleVal" class="font-mono text-cyan-300">100%</span>
+                </div>
+                <input id="icon1ScaleSlider" type="range" min="40" max="130" value="100" class="w-full" />
+              </div>
+
+              <div id="dualCard2" data-fa-slot="2" class="fa-slot-card cursor-pointer bg-slate-900/90 p-2 rounded-lg border border-slate-700 hover:border-cyan-400/60 space-y-1.5 transition">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[9px] text-cyan-300 font-bold">2つ目 (右/重ね) ▶</span>
+                  <span id="dualSlot2Badge" class="hidden px-1.5 py-0.2 rounded bg-cyan-500 text-slate-950 font-bold text-[8px]">編集中</span>
+                </div>
+                <div class="flex items-center gap-1 text-[9px] font-mono text-slate-200 truncate">
+                  <i id="dualMiniIcon2" class="fa-solid fa-bolt"></i>
+                  <span id="dualName2" class="truncate">fa-bolt</span>
+                </div>
+                <div class="flex items-center justify-between text-[9px] text-slate-300">
+                  <span>サイズ</span>
+                  <span id="icon2ScaleVal" class="font-mono text-cyan-300">55%</span>
+                </div>
+                <input id="icon2ScaleSlider" type="range" min="30" max="125" value="55" class="w-full" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5 items-center">
+              <input id="dualIcon2ClassInput" type="text" value="fa-solid fa-bolt" placeholder="2つ目FAクラス直打ち" class="col-span-2 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-[10px] font-mono text-white focus:outline-none" />
+              <label class="flex items-center justify-between px-1.5 py-1 rounded bg-slate-900 border border-slate-700 text-[9px] font-mono text-slate-300 cursor-pointer" title="2つ目アイコン色">
+                <span>2色目</span>
+                <input id="dualIcon2ColorPicker" type="color" value="#38bdf8" class="w-4 h-4 bg-transparent border-0 cursor-pointer" />
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5">
+              <div class="space-y-0.5">
+                <div class="flex items-center justify-between text-[9px] text-slate-300">
+                  <span>左右バランス (0=中心)</span>
+                  <span id="dualBalanceVal" class="font-mono text-cyan-300">0px</span>
+                </div>
+                <input id="dualBalanceSlider" type="range" min="-36" max="36" value="0" class="w-full" />
+              </div>
+              <div class="space-y-0.5">
+                <div class="flex items-center justify-between text-[9px] text-slate-300">
+                  <span>2つ目上下位置 (0=中心)</span>
+                  <span id="dualOffsetYVal" class="font-mono text-cyan-300">0px</span>
+                </div>
+                <input id="dualOffsetYSlider" type="range" min="-32" max="32" value="0" class="w-full" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-sliders text-blue-400"></i> 3. 変形・アニメーション・カラー
+          </h2>
+          <span id="transformSlotBadge" class="hidden text-[9px] font-mono px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-500/40">
+            対象: 1つ目
+          </span>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-slate-300">回転角度</span>
+            <span id="angleValue" class="font-mono font-bold text-cyan-300 bg-slate-950 px-2 py-0.5 rounded border border-cyan-500/30">0°</span>
+          </div>
+          <input id="angleSlider" type="range" min="0" max="360" value="0" class="w-full" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="space-y-1">
+            <span class="text-[11px] font-semibold text-slate-300 block">反転</span>
+            <div class="grid grid-cols-2 gap-1">
+              <button id="flipHBtn" type="button" class="py-1.5 px-1 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300 hover:border-cyan-400 transition">左右</button>
+              <button id="flipVBtn" type="button" class="py-1.5 px-1 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300 hover:border-cyan-400 transition">上下</button>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="font-semibold text-slate-300">倍率 (CSS/HTML用)</span>
+              <span id="scaleValue" class="font-mono text-cyan-300">100%</span>
+            </div>
+            <input id="scaleSlider" type="range" min="50" max="140" value="100" class="w-full mt-1.5" />
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-slate-300">CSSアニメーション</span>
+            <label class="flex items-center gap-1 text-[10px] font-mono text-cyan-300 cursor-pointer select-none" title="CSSコード出力時にCSSアニメーション(@keyframes / クラス)を含めるか切替">
+              <input id="includeCssAnimToggle" type="checkbox" checked class="rounded accent-cyan-400" />
+              <span>CSS出力にアニメ反映</span>
+            </label>
+          </div>
+          <div class="grid grid-cols-4 gap-1">
+            <button type="button" data-anim="" class="anim-btn py-1 rounded-lg bg-blue-700 text-white text-[10px] font-mono font-semibold border border-cyan-400/50">なし</button>
+            <button type="button" data-anim="fa-spin" class="anim-btn py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-mono border border-slate-700">spin</button>
+            <button type="button" data-anim="fa-bounce" class="anim-btn py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-mono border border-slate-700">bounce</button>
+            <button type="button" data-anim="fa-beat" class="anim-btn py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-mono border border-slate-700">beat</button>
+            <button type="button" data-anim="fa-shake" class="anim-btn py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-mono border border-slate-700">shake</button>
+            <button type="button" data-anim="fa-fade" class="anim-btn py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-mono border border-slate-700">fade</button>
+            <button type="button" data-anim="fa-spin fa-spin-pulse" class="anim-btn py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-mono border border-slate-700">pulse</button>
+            <button type="button" data-anim="fa-flip" class="anim-btn py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-mono border border-slate-700">flip</button>
+          </div>
+        </div>
+
+        <!-- カラー対象切替(背景 / 文字font) ＆ #HEX入力・アプリ内保存パレット -->
+        <div class="pt-2.5 border-t border-slate-800/90 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-700 text-[10px]">
+              <button type="button" data-color-target="bg" class="color-target-btn px-2 py-0.5 rounded-lg bg-blue-700 text-white font-bold transition">背景</button>
+              <button type="button" data-color-target="fg" class="color-target-btn px-2 py-0.5 rounded-lg text-slate-300 hover:text-white transition">1文字色</button>
+              <button type="button" data-color-target="fg2" id="colorTargetFg2Btn" class="hidden color-target-btn px-2 py-0.5 rounded-lg text-cyan-300 hover:text-white transition">2文字色</button>
+            </div>
+
+            <div class="flex items-center gap-1.5 flex-1 min-w-[190px]">
+              <label class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-blue-500/40 cursor-pointer shrink-0" title="カラーピッカー">
+                <input id="bgColorPicker" type="color" value="#1d4ed8" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0" />
+                <span id="activeColorTargetLabel" class="text-[10px] font-mono text-cyan-300">背景</span>
+              </label>
+              <div class="relative flex-1">
+                <input
+                  id="bgHexInput"
+                  type="text"
+                  maxlength="7"
+                  value="#1d4ed8"
+                  placeholder="#1d4ed8"
+                  spellcheck="false"
+                  class="w-full px-2 py-1 rounded-xl bg-slate-950 border border-cyan-500/40 text-[11px] font-mono font-bold text-cyan-300 focus:outline-none focus:border-cyan-300"
+                />
+              </div>
+              <button id="saveBgColorBtn" type="button" title="現在の#カラーをアプリ内パレットに保存" class="px-2.5 py-1 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-[10px] font-bold transition active:scale-95 shrink-0 flex items-center gap-1">
+                <i class="fa-solid fa-bookmark"></i> 保存
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-[10px] text-slate-400 px-1">
+            <span>文字色直接ピッカー:</span>
+            <label class="flex items-center gap-1.5 bg-slate-950 px-2 py-0.5 rounded-lg border border-slate-800 cursor-pointer">
+              <input id="fgColorPicker" type="color" value="#ffffff" class="w-4 h-4 rounded cursor-pointer bg-transparent border-0" />
+              <span id="fgHexReadout" class="font-mono text-slate-200">#ffffff</span>
+            </label>
+          </div>
+
+          <div class="bg-slate-950/80 p-2 rounded-xl border border-slate-800 space-y-1.5">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="font-bold text-cyan-300 flex items-center gap-1">
+                <i class="fa-solid fa-palette text-blue-400"></i> 保存パレット (<span id="paletteModeHint">背景</span>へ反映・タップ呼出)
+              </span>
+              <span id="paletteCountLabel" class="font-mono text-slate-400">0色</span>
+            </div>
+            <div id="savedBgPaletteGrid" class="flex items-center gap-1.5 flex-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右カラム（4列）：コード工房 ＆ PWA出力 -->
+    <section class="lg:col-span-4 glass-panel rounded-2xl p-4 flex flex-col gap-3.5 h-fit">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+          <i class="fa-solid fa-code text-blue-400"></i> 4. コード＆PWA工房
+        </h2>
+        <span class="text-[10px] font-mono text-emerald-400">ワンクリックコピー</span>
+      </div>
+
+      <div class="grid grid-cols-4 sm:grid-cols-8 gap-0.5 bg-slate-950 p-1 rounded-xl border border-blue-500/20 text-[9px] font-bold">
+        <button type="button" data-code-tab="itag" class="code-tab py-1.5 px-0.5 rounded-md bg-blue-700 text-white transition text-center">&lt;i&gt;</button>
+        <button type="button" data-code-tab="css" class="code-tab py-1.5 px-0.5 rounded-md text-slate-400 hover:text-white transition text-center">CSS</button>
+        <button type="button" data-code-tab="input" class="code-tab py-1.5 px-0.5 rounded-md text-slate-400 hover:text-white transition text-center">input</button>
+        <button type="button" data-code-tab="button" class="code-tab py-1.5 px-0.5 rounded-md text-slate-400 hover:text-white transition text-center">ボタン</button>
+        <button type="button" data-code-tab="pwa" class="code-tab py-1.5 px-0.5 rounded-md text-cyan-300 hover:text-white transition text-center">PWA</button>
+        <button type="button" data-code-tab="extpwa" class="code-tab py-1.5 px-0.5 rounded-md text-amber-300 hover:text-white transition text-center">外部画像PWA</button>
+        <button type="button" data-code-tab="apple" class="code-tab py-1.5 px-0.5 rounded-md text-purple-300 hover:text-white transition text-center">Apple</button>
+        <button type="button" data-code-tab="datauri" class="code-tab py-1.5 px-0.5 rounded-md text-emerald-300 hover:text-white transition text-center">URI単体</button>
+      </div>
+
+      <div id="panel-itag" class="code-panel space-y-2">
+        <pre id="codeOutputItag" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-blue-200 overflow-x-auto whitespace-pre-wrap break-all max-h-36"></pre>
+        <button type="button" data-copy-target="codeOutputItag" class="copy-btn w-full py-2 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-xs font-bold transition">
+          <i class="fa-regular fa-copy mr-1"></i> &lt;i&gt; タグをコピー
+        </button>
+      </div>
+
+      <div id="panel-css" class="code-panel hidden space-y-2">
+        <div class="bg-slate-950/90 p-2 rounded-xl border border-cyan-500/30 space-y-1.5 text-[10px]">
+          <div class="flex items-center justify-between">
+            <label class="flex items-center gap-1.5 cursor-pointer font-bold text-cyan-300 select-none">
+              <input id="stackLayerToggle" type="checkbox" class="rounded accent-cyan-400" />
+              <span>CSS 2層重ねアイコン (::before + ::after)</span>
+            </label>
+            <span class="text-[9px] text-amber-300 font-mono">PWAは単層軽量維持</span>
+          </div>
+          <div id="stackControlsBox" class="hidden grid grid-cols-2 gap-1.5 pt-1 border-t border-slate-800">
+            <input id="subIconClassInput" type="text" value="fa-solid fa-bolt" placeholder="上層クラス (例: fa-solid fa-bolt)" class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-[10px] font-mono text-white focus:outline-none" />
+            <label class="flex items-center justify-between px-2 py-1 rounded bg-slate-900 border border-slate-700 text-[10px] font-mono text-slate-300">
+              <span>上層倍率</span>
+              <input id="subIconScaleInput" type="number" min="25" max="120" step="5" value="55" class="w-12 bg-transparent text-right text-cyan-300 font-bold focus:outline-none" />
+            </label>
+          </div>
+        </div>
+        <pre id="codeOutputCss" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-cyan-200 overflow-x-auto whitespace-pre-wrap max-h-44"></pre>
+        <button type="button" data-copy-target="codeOutputCss" class="copy-btn w-full py-2 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-xs font-bold transition">
+          <i class="fa-regular fa-copy mr-1"></i> CSSコードをコピー
+        </button>
+      </div>
+
+      <div id="panel-input" class="code-panel hidden space-y-2">
+        <pre id="codeOutputInput" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-emerald-200 overflow-x-auto whitespace-pre-wrap max-h-36"></pre>
+        <button type="button" data-copy-target="codeOutputInput" class="copy-btn w-full py-2 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-xs font-bold transition">
+          <i class="fa-regular fa-copy mr-1"></i> inputコードをコピー
+        </button>
+      </div>
+
+      <div id="panel-button" class="code-panel hidden space-y-2">
+        <pre id="codeOutputButton" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-purple-200 overflow-x-auto whitespace-pre-wrap max-h-36"></pre>
+        <button type="button" data-copy-target="codeOutputButton" class="copy-btn w-full py-2 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-xs font-bold transition">
+          <i class="fa-regular fa-copy mr-1"></i> ボタンHTMLをコピー
+        </button>
+      </div>
+
+      <!-- PWAパネル：デフォルト86%スタート・縮小専用スライダー -->
+      <div id="panel-pwa" class="code-panel hidden space-y-2.5">
+        <div class="bg-slate-950/90 p-2.5 rounded-xl border border-cyan-500/30 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-bold text-cyan-300 flex items-center gap-1">
+              <i class="fa-solid fa-compress text-blue-400"></i> PWAアイコン倍率 (デフォルト86%・縮小専用)
+            </span>
+            <span id="pwaScaleValue" class="font-mono font-bold text-cyan-300 bg-blue-950 px-2 py-0.5 rounded border border-cyan-500/30">86%</span>
+          </div>
+          <input id="pwaScaleSlider" type="range" min="30" max="86" value="86" class="w-full" />
+          <div class="flex justify-between text-[9px] font-mono text-slate-400">
+            <span>30% (縮小可)</span>
+            <span class="text-emerald-400">上限86%ロック (100%拡大不可)</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 bg-blue-950/50 p-2.5 rounded-xl border border-cyan-500/30">
+          <div class="flex items-center gap-2">
+            <img id="pwaMiniThumb" alt="Thumb" class="w-10 h-10 rounded-lg border border-white/20" />
+            <span id="base64SizeInfo" class="text-[10px] font-mono text-cyan-300">512px PNG</span>
+          </div>
+          <button id="downloadPngBtn" type="button" class="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-bold text-xs transition">
+            <i class="fa-solid fa-download mr-1"></i> 保存
+          </button>
+        </div>
+        <pre id="codeOutputManifest" class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-[10px] font-mono text-blue-200 max-h-28 overflow-y-auto whitespace-pre-wrap break-all"></pre>
+        <button type="button" data-copy-target="codeOutputManifest" class="copy-btn w-full py-2 rounded-xl bg-gradient-to-r from-blue-700 to-cyan-600 text-white text-xs font-bold transition shadow-md">
+          <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> PWAインラインタグをコピー
+        </button>
+      </div>
+
+      <div id="panel-apple" class="code-panel hidden space-y-2">
+        <pre id="codeOutputApple" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[10px] font-mono text-purple-200 overflow-x-auto whitespace-pre-wrap break-all max-h-36"></pre>
+        <button type="button" data-copy-target="codeOutputApple" class="copy-btn w-full py-2 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-bold transition">
+          <i class="fa-brands fa-apple mr-1"></i> Apple Touch Icon タグをコピー
+        </button>
+      </div>
+
+      <div id="panel-extpwa" class="code-panel hidden space-y-2">
+        <div class="bg-slate-950/90 p-2 rounded-xl border border-amber-500/30 space-y-1.5 text-[10px]">
+          <div class="flex items-center justify-between text-amber-300 font-bold">
+            <span><i class="fa-solid fa-file-image mr-1"></i> ダウンロードPNG用の外部画像PWA設定</span>
+            <button id="downloadPngBtn2" type="button" class="px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-[9px] transition">
+              PNG保存
+            </button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-400 shrink-0">画像パス:</span>
+            <input id="extPngPathInput" type="text" value="./icon-512.png" placeholder="./icon-512.png" class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-[10px] font-mono text-amber-200 focus:outline-none focus:border-amber-400" />
+          </div>
+          <p class="text-[9px] text-slate-400 leading-relaxed">
+            ※Data URIのmanifestがService Worker等で通らない環境向けに、保存したPNGファイルを外部画像として指定するHTML＆manifest.jsonです。
+          </p>
+        </div>
+        <pre id="codeOutputExtPwa" class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-[10px] font-mono text-amber-200 overflow-x-auto whitespace-pre-wrap break-all max-h-32"></pre>
+        <button type="button" data-copy-target="codeOutputExtPwa" class="copy-btn w-full py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-slate-950 text-xs font-bold transition">
+          <i class="fa-solid fa-copy mr-1"></i> 外部画像用 PWAタグ＋manifest をコピー
+        </button>
+      </div>
+
+      <div id="panel-datauri" class="code-panel hidden space-y-2">
+        <pre id="codeOutputDataUriOnly" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[10px] font-mono text-emerald-200 overflow-x-auto whitespace-pre-wrap break-all max-h-36"></pre>
+        <button type="button" data-copy-target="codeOutputDataUriOnly" class="copy-btn w-full py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold transition">
+          <i class="fa-solid fa-image mr-1"></i> 純粋 Data URI をコピー
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 印刷用PDFレポート：全スクロール領域を展開し、背景色維持＆全設定・全コード・背景白抜き防止版までオールインワン保存 -->
+  <div id="printReport" class="print-only print-scroll-expand p-6 text-slate-900 bg-white space-y-5">
+    <div class="flex items-center justify-between border-b-2 border-slate-900 pb-3" style="border-color:#0f172a;">
+      <div>
+        <h1 class="text-xl font-extrabold tracking-tight">HONDA-OSAMU STUDIO (Font Awesome Icon &amp; PWA Studio) V20.0</h1>
+        <p class="text-xs font-mono text-slate-600">生成日時: <span id="printTime"></span></p>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="text-center">
+          <div id="printIconBadgeBox" class="w-16 h-16 rounded-xl flex items-center justify-center text-white text-2xl shadow border border-slate-300">
+            <i id="printReportIcon" class="fa-solid fa-code"></i>
+          </div>
+          <span class="text-[10px] font-mono block mt-0.5">現在設定</span>
+        </div>
+        <div class="text-center">
+          <img id="printSolidBgImg" alt="Solid Background Icon" class="w-16 h-16 rounded-xl shadow border border-slate-300" />
+          <span class="text-[10px] font-mono block mt-0.5">白抜き防止版</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-mono bg-slate-50 p-3 rounded-lg border border-slate-300" style="background-color:#f8fafc;">
+      <div><strong>アプリ名:</strong> <span id="printAppName"></span></div>
+      <div><strong>1つ目アイコン:</strong> <span id="printClass"></span></div>
+      <div><strong>2つ目アイコン:</strong> <span id="printClass2"></span></div>
+      <div><strong>PWAアイコン倍率:</strong> <span id="printPwaScale"></span></div>
+      <div><strong>背景 / 1文字色:</strong> <span id="printBg"></span> / <span id="printFg"></span></div>
+      <div><strong>2文字色 / アニメ:</strong> <span id="printFg2"></span> / <span id="printAnim"></span></div>
+    </div>
+
+    <div class="space-y-4 text-xs font-mono">
+      <div>
+        <h3 class="font-bold text-sm mb-1 text-slate-900">1. Favicon &amp; PWAインラインタグ (Data URI埋め込み)</h3>
+        <pre id="printCodeFavicon" class="print-code-box p-2.5 text-[10px] rounded"></pre>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-sm mb-1 text-slate-900">2. 背景白抜き防止版 (背景色焼込・不透過Data URI / CSS / ボタン)</h3>
+        <pre id="printCodeSolidBg" class="print-code-box p-2.5 text-[10px] rounded"></pre>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-sm mb-1 text-slate-900">3. CSSコード (単体・2層/重ね・CSSアニメーション @keyframes 込み)</h3>
+        <pre id="printCodeCss" class="print-code-box p-2.5 text-[10px] rounded"></pre>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-sm mb-1 text-slate-900">4. &lt;i&gt; タグ / &lt;button&gt; タグ / &lt;input&gt; コード</h3>
+        <pre id="printCodeHtmlTags" class="print-code-box p-2.5 text-[10px] rounded"></pre>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-sm mb-1 text-slate-900">5. iPhone (Apple Touch Icon) &amp; 外部画像PWA設定 (HTML + manifest.json)</h3>
+        <pre id="printCodeMobileExt" class="print-code-box p-2.5 text-[10px] rounded"></pre>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-sm mb-1 text-slate-900">6. C# (.NET MAUI / WinForms / WPF) アイコン＆Data URI組み込みコード</h3>
+        <pre id="printCodeCsharp" class="print-code-box p-2.5 text-[10px] rounded"></pre>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-sm mb-1 text-slate-900">7. 純粋 Data URI (透過なし背景固定 512x512 PNG)</h3>
+        <pre id="printCodeDataUri" class="print-code-box p-2.5 text-[10px] rounded"></pre>
+      </div>
+    </div>
+  </div>
+
+  <span id="glyphProbe" aria-hidden="true" style="position:fixed; left:-9999px; top:-9999px; opacity:0; pointer-events:none;"></span>
+  <canvas id="pwaCanvas" width="512" height="512" class="hidden"></canvas>
+  <canvas id="solidBgCanvas" width="512" height="512" class="hidden"></canvas>
+  <canvas id="verifyCanvas" width="32" height="32" class="hidden"></canvas>
+
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-200">
+    <div class="px-4 py-2 rounded-full bg-blue-700/95 text-white text-xs font-bold shadow-2xl border border-cyan-300/60 flex items-center gap-2 backdrop-blur-md">
+      <i class="fa-solid fa-circle-check text-cyan-300"></i>
+      <span id="toastMsg">コピーしました！</span>
+    </div>
+  </div>
+
+  <script>
+    const BASE_ICON_DB = [
+      { c: 'fa-solid fa-code', n: 'code', cat: 'dev' },
+      { c: 'fa-solid fa-terminal', n: 'terminal', cat: 'dev' },
+      { c: 'fa-solid fa-laptop-code', n: 'laptop-code', cat: 'dev' },
+      { c: 'fa-solid fa-file-code', n: 'file-code', cat: 'dev' },
+      { c: 'fa-solid fa-code-branch', n: 'git-branch', cat: 'dev' },
+      { c: 'fa-solid fa-code-commit', n: 'git-commit', cat: 'dev' },
+      { c: 'fa-solid fa-code-merge', n: 'git-merge', cat: 'dev' },
+      { c: 'fa-solid fa-code-pull-request', n: 'pull-request', cat: 'dev' },
+      { c: 'fa-solid fa-bug', n: 'bug', cat: 'dev' },
+      { c: 'fa-solid fa-bug-slash', n: 'bug-slash', cat: 'dev' },
+      { c: 'fa-solid fa-database', n: 'database', cat: 'dev' },
+      { c: 'fa-solid fa-server', n: 'server', cat: 'dev' },
+      { c: 'fa-solid fa-microchip', n: 'microchip', cat: 'dev' },
+      { c: 'fa-solid fa-memory', n: 'memory', cat: 'dev' },
+      { c: 'fa-solid fa-hard-drive', n: 'hard-drive', cat: 'dev' },
+      { c: 'fa-solid fa-cube', n: 'cube', cat: 'dev' },
+      { c: 'fa-solid fa-cubes', n: 'cubes', cat: 'dev' },
+      { c: 'fa-solid fa-network-wired', n: 'network', cat: 'dev' },
+      { c: 'fa-solid fa-sitemap', n: 'sitemap', cat: 'dev' },
+      { c: 'fa-solid fa-cloud', n: 'cloud', cat: 'dev' },
+      { c: 'fa-solid fa-cloud-arrow-up', n: 'cloud-up', cat: 'dev' },
+      { c: 'fa-solid fa-cloud-arrow-down', n: 'cloud-down', cat: 'dev' },
+      { c: 'fa-solid fa-laptop', n: 'laptop', cat: 'dev' },
+      { c: 'fa-solid fa-desktop', n: 'desktop', cat: 'dev' },
+      { c: 'fa-solid fa-mobile-screen', n: 'mobile', cat: 'dev' },
+      { c: 'fa-solid fa-keyboard', n: 'keyboard', cat: 'dev' },
+      { c: 'fa-solid fa-key', n: 'api-key', cat: 'dev' },
+      { c: 'fa-solid fa-toolbox', n: 'toolbox', cat: 'dev' },
+
+      { c: 'fa-brands fa-github', n: 'github', cat: 'brand' },
+      { c: 'fa-brands fa-git-alt', n: 'git', cat: 'brand' },
+      { c: 'fa-brands fa-gitlab', n: 'gitlab', cat: 'brand' },
+      { c: 'fa-brands fa-python', n: 'python', cat: 'brand' },
+      { c: 'fa-brands fa-js', n: 'javascript', cat: 'brand' },
+      { c: 'fa-brands fa-react', n: 'react', cat: 'brand' },
+      { c: 'fa-brands fa-vuejs', n: 'vue', cat: 'brand' },
+      { c: 'fa-brands fa-angular', n: 'angular', cat: 'brand' },
+      { c: 'fa-brands fa-node-js', n: 'node-js', cat: 'brand' },
+      { c: 'fa-brands fa-npm', n: 'npm', cat: 'brand' },
+      { c: 'fa-brands fa-html5', n: 'html5', cat: 'brand' },
+      { c: 'fa-brands fa-css3-alt', n: 'css3', cat: 'brand' },
+      { c: 'fa-brands fa-sass', n: 'sass', cat: 'brand' },
+      { c: 'fa-brands fa-bootstrap', n: 'bootstrap', cat: 'brand' },
+      { c: 'fa-brands fa-php', n: 'php', cat: 'brand' },
+      { c: 'fa-brands fa-java', n: 'java', cat: 'brand' },
+      { c: 'fa-brands fa-swift', n: 'swift', cat: 'brand' },
+      { c: 'fa-brands fa-rust', n: 'rust', cat: 'brand' },
+      { c: 'fa-brands fa-golang', n: 'golang', cat: 'brand' },
+      { c: 'fa-brands fa-docker', n: 'docker', cat: 'brand' },
+      { c: 'fa-brands fa-aws', n: 'aws', cat: 'brand' },
+      { c: 'fa-brands fa-google', n: 'google', cat: 'brand' },
+      { c: 'fa-brands fa-microsoft', n: 'microsoft', cat: 'brand' },
+      { c: 'fa-brands fa-apple', n: 'apple', cat: 'brand' },
+      { c: 'fa-brands fa-android', n: 'android', cat: 'brand' },
+      { c: 'fa-brands fa-linux', n: 'linux', cat: 'brand' },
+      { c: 'fa-brands fa-ubuntu', n: 'ubuntu', cat: 'brand' },
+      { c: 'fa-brands fa-windows', n: 'windows', cat: 'brand' },
+      { c: 'fa-brands fa-figma', n: 'figma', cat: 'brand' },
+      { c: 'fa-brands fa-slack', n: 'slack', cat: 'brand' },
+      { c: 'fa-brands fa-discord', n: 'discord', cat: 'brand' },
+      { c: 'fa-brands fa-x-twitter', n: 'x-twitter', cat: 'brand' },
+
+      { c: 'fa-regular fa-star', n: 'star-reg', cat: 'regular' },
+      { c: 'fa-regular fa-heart', n: 'heart-reg', cat: 'regular' },
+      { c: 'fa-regular fa-bell', n: 'bell-reg', cat: 'regular' },
+      { c: 'fa-regular fa-bookmark', n: 'bookmark-reg', cat: 'regular' },
+      { c: 'fa-regular fa-folder', n: 'folder-reg', cat: 'regular' },
+      { c: 'fa-regular fa-folder-open', n: 'folder-open-reg', cat: 'regular' },
+      { c: 'fa-regular fa-file', n: 'file-reg', cat: 'regular' },
+      { c: 'fa-regular fa-file-code', n: 'file-code-reg', cat: 'regular' },
+      { c: 'fa-regular fa-copy', n: 'copy-reg', cat: 'regular' },
+      { c: 'fa-regular fa-clipboard', n: 'clipboard-reg', cat: 'regular' },
+      { c: 'fa-regular fa-calendar', n: 'calendar-reg', cat: 'regular' },
+      { c: 'fa-regular fa-clock', n: 'clock-reg', cat: 'regular' },
+      { c: 'fa-regular fa-circle-check', n: 'check-reg', cat: 'regular' },
+      { c: 'fa-regular fa-circle-play', n: 'play-reg', cat: 'regular' },
+      { c: 'fa-regular fa-compass', n: 'compass-reg', cat: 'regular' },
+      { c: 'fa-regular fa-gem', n: 'gem-reg', cat: 'regular' },
+      { c: 'fa-regular fa-lightbulb', n: 'lightbulb-reg', cat: 'regular' },
+      { c: 'fa-regular fa-paper-plane', n: 'plane-reg', cat: 'regular' },
+      { c: 'fa-regular fa-sun', n: 'sun-reg', cat: 'regular' },
+      { c: 'fa-regular fa-moon', n: 'moon-reg', cat: 'regular' },
+
+      { c: 'fa-solid fa-file', n: 'file', cat: 'biz' },
+      { c: 'fa-solid fa-file-lines', n: 'file-lines', cat: 'biz' },
+      { c: 'fa-solid fa-file-pdf', n: 'file-pdf', cat: 'biz' },
+      { c: 'fa-solid fa-file-excel', n: 'file-excel', cat: 'biz' },
+      { c: 'fa-solid fa-file-word', n: 'file-word', cat: 'biz' },
+      { c: 'fa-solid fa-file-csv', n: 'file-csv', cat: 'biz' },
+      { c: 'fa-solid fa-file-invoice', n: 'invoice', cat: 'biz' },
+      { c: 'fa-solid fa-folder', n: 'folder', cat: 'biz' },
+      { c: 'fa-solid fa-folder-open', n: 'folder-open', cat: 'biz' },
+      { c: 'fa-solid fa-clipboard-list', n: 'clipboard', cat: 'biz' },
+      { c: 'fa-solid fa-calculator', n: 'calculator', cat: 'biz' },
+      { c: 'fa-solid fa-calendar-days', n: 'calendar', cat: 'biz' },
+      { c: 'fa-solid fa-chart-line', n: 'chart-line', cat: 'biz' },
+      { c: 'fa-solid fa-chart-pie', n: 'chart-pie', cat: 'biz' },
+      { c: 'fa-solid fa-chart-bar', n: 'chart-bar', cat: 'biz' },
+      { c: 'fa-solid fa-envelope', n: 'envelope', cat: 'biz' },
+      { c: 'fa-solid fa-print', n: 'print', cat: 'biz' },
+      { c: 'fa-solid fa-briefcase', n: 'briefcase', cat: 'biz' },
+      { c: 'fa-solid fa-building', n: 'building', cat: 'biz' },
+      { c: 'fa-solid fa-address-card', n: 'id-card', cat: 'biz' },
+
+      { c: 'fa-solid fa-dragon', n: 'dragon', cat: 'creature' },
+      { c: 'fa-solid fa-cat', n: 'cat', cat: 'creature' },
+      { c: 'fa-solid fa-dog', n: 'dog', cat: 'creature' },
+      { c: 'fa-solid fa-fish', n: 'fish', cat: 'creature' },
+      { c: 'fa-solid fa-spider', n: 'spider', cat: 'creature' },
+      { c: 'fa-solid fa-crow', n: 'crow', cat: 'creature' },
+      { c: 'fa-solid fa-dove', n: 'dove', cat: 'creature' },
+      { c: 'fa-solid fa-hippo', n: 'hippo', cat: 'creature' },
+      { c: 'fa-solid fa-horse', n: 'horse', cat: 'creature' },
+      { c: 'fa-solid fa-otter', n: 'otter', cat: 'creature' },
+      { c: 'fa-solid fa-frog', n: 'frog', cat: 'creature' },
+      { c: 'fa-solid fa-shrimp', n: 'shrimp', cat: 'creature' },
+      { c: 'fa-solid fa-mosquito', n: 'mosquito', cat: 'creature' },
+      { c: 'fa-solid fa-paw', n: 'paw', cat: 'creature' },
+
+      { c: 'fa-solid fa-robot', n: 'robot', cat: 'iot' },
+      { c: 'fa-solid fa-rocket', n: 'rocket', cat: 'iot' },
+      { c: 'fa-solid fa-satellite', n: 'satellite', cat: 'iot' },
+      { c: 'fa-solid fa-satellite-dish', n: 'dish', cat: 'iot' },
+      { c: 'fa-solid fa-wifi', n: 'wifi', cat: 'iot' },
+      { c: 'fa-solid fa-atom', n: 'atom', cat: 'iot' },
+      { c: 'fa-solid fa-flask', n: 'flask', cat: 'iot' },
+      { c: 'fa-solid fa-bolt', n: 'bolt', cat: 'iot' },
+      { c: 'fa-solid fa-fire', n: 'fire', cat: 'iot' },
+      { c: 'fa-solid fa-globe', n: 'globe', cat: 'iot' },
+      { c: 'fa-solid fa-road', n: 'road', cat: 'iot' },
+      { c: 'fa-solid fa-car', n: 'car', cat: 'iot' },
+      { c: 'fa-solid fa-truck', n: 'truck', cat: 'iot' },
+      { c: 'fa-solid fa-plane', n: 'plane', cat: 'iot' },
+      { c: 'fa-solid fa-plug', n: 'plug', cat: 'iot' },
+      { c: 'fa-solid fa-location-dot', n: 'pin', cat: 'iot' },
+
+      { c: 'fa-solid fa-gear', n: 'gear', cat: 'ui' },
+      { c: 'fa-solid fa-gears', n: 'gears', cat: 'ui' },
+      { c: 'fa-solid fa-shield-halved', n: 'shield', cat: 'ui' },
+      { c: 'fa-solid fa-lock', n: 'lock', cat: 'ui' },
+      { c: 'fa-solid fa-user', n: 'user', cat: 'ui' },
+      { c: 'fa-solid fa-users', n: 'users', cat: 'ui' },
+      { c: 'fa-solid fa-house', n: 'house', cat: 'ui' },
+      { c: 'fa-solid fa-bell', n: 'bell', cat: 'ui' },
+      { c: 'fa-solid fa-star', n: 'star', cat: 'ui' },
+      { c: 'fa-solid fa-heart', n: 'heart', cat: 'ui' },
+      { c: 'fa-solid fa-magnifying-glass', n: 'search', cat: 'ui' },
+      { c: 'fa-solid fa-sliders', n: 'sliders', cat: 'ui' },
+      { c: 'fa-solid fa-qrcode', n: 'qrcode', cat: 'ui' },
+      { c: 'fa-solid fa-gamepad', n: 'gamepad', cat: 'ui' },
+      { c: 'fa-solid fa-camera', n: 'camera', cat: 'ui' },
+      { c: 'fa-solid fa-music', n: 'music', cat: 'ui' },
+      { c: 'fa-solid fa-download', n: 'download', cat: 'ui' },
+      { c: 'fa-solid fa-rotate', n: 'sync', cat: 'ui' }
+    ];
+
+    let ICON_DB = [...BASE_ICON_DB];
+    let renderedLimit = 120;
+
+    const HIDDEN_ICONS_KEY = 'honda_osamu_hidden_icons_v1';
+    function loadHiddenIcons() {
+      try {
+        const raw = localStorage.getItem(HIDDEN_ICONS_KEY);
+        if (!raw) return new Set();
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? new Set(arr) : new Set();
+      } catch (e) {
+        return new Set();
+      }
+    }
+    function persistHiddenIcons(setObj) {
+      try {
+        localStorage.setItem(HIDDEN_ICONS_KEY, JSON.stringify(Array.from(setObj)));
+      } catch (e) {}
+    }
+
+    const UTILITY_NAME_RE = /^(solid|regular|brands|light|thin|duotone|sharp|classic|fa|fw|ul|li|border|pull-left|pull-right|spin|spin-pulse|spin-reverse|pulse|beat|beat-fade|bounce|fade|flip|flip-horizontal|flip-vertical|flip-both|shake|rotate-90|rotate-180|rotate-270|rotate-by|stack|stack-1x|stack-2x|inverse|sr-only|sr-only-focusable|2xs|xs|sm|lg|xl|2xl|[1-9]x|10x)$/;
+
+    function isFontFamilyLoaded(fontFamilyCss, fontWeightCss) {
+      if (!document.fonts || !document.fonts.check) return true;
+      const families = (fontFamilyCss || '')
+        .split(',')
+        .map(s => s.trim().replace(/^["']|["']$/g, ''))
+        .filter(Boolean);
+      const weight = fontWeightCss || '900';
+      if (families.length === 0) return true;
+      // Font Awesome ファミリが指定されている場合は実フォントで検証（未読込のシステム代替フォントへのフォールバックを正常扱いしない）
+      const faFamilies = families.filter(f => /font\s*awesome/i.test(f));
+      if (faFamilies.length > 0) {
+        return faFamilies.some(fam => {
+          try {
+            return document.fonts.check(`${weight} 20px "${fam}"`);
+          } catch (e) {
+            return false;
+          }
+        });
+      }
+      return families.some(fam => {
+        try {
+          return document.fonts.check(`${weight} 20px "${fam}"`);
+        } catch (e) {
+          return false;
+        }
+      });
+    }
+
+    function computeGlyphSignature(vCtx, charStr, fontWeight, fontFamily) {
+      vCtx.clearRect(0, 0, 32, 32);
+      vCtx.fillStyle = '#ffffff';
+      vCtx.font = `${fontWeight} 20px ${fontFamily}`;
+      vCtx.textAlign = 'center';
+      vCtx.textBaseline = 'middle';
+      vCtx.fillText(charStr, 16, 16);
+
+      const data = vCtx.getImageData(0, 0, 32, 32).data;
+      let litPixels = 0;
+      let sumX = 0;
+      let sumY = 0;
+      let minX = 32, maxX = -1, minY = 32, maxY = -1;
+
+      for (let y = 0; y < 32; y++) {
+        for (let x = 0; x < 32; x++) {
+          const alpha = data[(y * 32 + x) * 4 + 3];
+          if (alpha > 16) {
+            litPixels++;
+            sumX += x;
+            sumY += y;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      const bboxW = maxX >= minX ? (maxX - minX + 1) : 0;
+      const bboxH = maxY >= minY ? (maxY - minY + 1) : 0;
+      const cx = litPixels > 0 ? sumX / litPixels : 0;
+      const cy = litPixels > 0 ? sumY / litPixels : 0;
+      return { litPixels, bboxW, bboxH, cx, cy, minX, maxX, minY, maxY };
+    }
+
+    // 実際に描画されたピクセル数を計測する軽量ヘルパー
+    function measureLitPixels(vCtx, charStr, fontWeight, fontFamily) {
+      return computeGlyphSignature(vCtx, charStr, fontWeight, fontFamily).litPixels;
+    }
+
+    // 読み込みエラー（フォント未読込・::before content欠如/none・豆腐/置換文字・実質0px描画）を確実に検出
+    function isIconLoadableAndValid(faClass, probeEl, vCtx, missingCharBmp) {
+      try {
+        const cls = (faClass || '').trim();
+        if (!cls) return false;
+        probeEl.className = cls;
+        const st = window.getComputedStyle(probeEl, '::before');
+        const raw = st.getPropertyValue('content');
+        if (!raw || raw === 'none' || raw === 'normal') return false;
+
+        const unquoted = raw.replace(/^["']|["']$/g, '');
+        if (!unquoted || unquoted.length === 0) return false;
+        if (/[\ufffd\u25a1\u2715\u2716\u00d7□✕×]/.test(unquoted)) return false;
+
+        const ff = st.getPropertyValue('font-family') || '"Font Awesome 6 Free"';
+        const fw = st.getPropertyValue('font-weight') || '900';
+
+        if (!isFontFamilyLoaded(ff, fw)) {
+          return false;
+        }
+
+        const rect = probeEl.getBoundingClientRect ? probeEl.getBoundingClientRect() : null;
+        if (rect && (rect.width <= 0 || rect.height <= 0)) {
+          return false;
+        }
+
+        if (vCtx) {
+          const sig = computeGlyphSignature(vCtx, unquoted, fw, ff);
+          if (sig.litPixels < 5 || sig.bboxW <= 1 || sig.bboxH <= 1) return false;
+          if (missingCharBmp) {
+            for (const mSig of [missingCharBmp.replacement, missingCharBmp.square, missingCharBmp.cross]) {
+              if (!mSig || mSig.litPixels <= 0) continue;
+              const pxDiff = Math.abs(sig.litPixels - mSig.litPixels);
+              const sizeDiff = Math.abs(sig.bboxW - mSig.bboxW) + Math.abs(sig.bboxH - mSig.bboxH);
+              const centerDiff = Math.hypot(sig.cx - mSig.cx, sig.cy - mSig.cy);
+              if (pxDiff <= 2 && sizeDiff <= 2 && centerDiff <= 1.2) {
+                return false;
+              }
+            }
+          }
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function createVerificationProbe() {
+      const probe = document.createElement('span');
+      probe.style.position = 'fixed';
+      probe.style.left = '-9999px';
+      probe.style.top = '-9999px';
+      probe.style.fontSize = '20px';
+      probe.style.lineHeight = '1';
+      probe.style.opacity = '0';
+      probe.style.pointerEvents = 'none';
+      document.body.appendChild(probe);
+      return probe;
+    }
+
+    async function harvestAllFontAwesomeIcons() {
+      const existingSet = new Set(ICON_DB.map(x => x.c));
+      const discoveredEntries = new Map();
+
+      if (document.fonts) {
+        try {
+          await document.fonts.ready;
+          if (document.fonts.load) {
+            await Promise.allSettled([
+              document.fonts.load('900 20px "Font Awesome 6 Free"'),
+              document.fonts.load('400 20px "Font Awesome 6 Free"'),
+              document.fonts.load('400 20px "Font Awesome 6 Brands"')
+            ]);
+          }
+        } catch (e) {}
+      }
+
+      const classifyCategory = (name) => {
+        if (/(code|terminal|bug|database|server|chip|git|laptop|desktop|network|cloud|keyboard|binary|bracket|sitemap|memory|drive)/.test(name)) return 'dev';
+        if (/(file|folder|clipboard|chart|invoice|briefcase|building|print|envelope|calculator|calendar|pen|book|note|receipt|stamp)/.test(name)) return 'biz';
+        if (/(dragon|cat|dog|fish|spider|crow|dove|hippo|horse|otter|frog|shrimp|mosquito|paw|bird|worm|locust|feather|kiwi)/.test(name)) return 'creature';
+        if (/(robot|rocket|satellite|wifi|atom|flask|bolt|fire|globe|car|truck|plane|train|ship|bus|plug|solar|wind|compass|location|map)/.test(name)) return 'iot';
+        return 'ui';
+      };
+
+      // Font Awesome 6 Free / Brands の CSS ルール（CORS制限時はfetchテキスト解析フォールバック付き）から全アイコンクラスを抽出
+      const parseCssTextForFa = (cssText) => {
+        if (!cssText) return;
+        const ruleRegex = /([^{}]+)\{[^}]*?content\s*:\s*["']([^"']+)["'][^}]*?\}/g;
+        let match;
+        while ((match = ruleRegex.exec(cssText)) !== null) {
+          const selText = match[1];
+          if (!selText.includes('.fa-') || !selText.includes('before')) continue;
+          const selectors = selText.split(',');
+          for (const selRaw of selectors) {
+            const sel = selRaw.trim();
+            const m = sel.match(/\.fa-([a-z0-9-]+)::?before/);
+            if (!m) continue;
+            const name = m[1];
+            if (!name || UTILITY_NAME_RE.test(name)) continue;
+            const hasBrands = /\.fa-brands/.test(sel);
+            const hasRegular = /\.fa-regular/.test(sel);
+            const hasSolid = /\.fa-solid/.test(sel);
+            if (hasBrands) {
+              const cls = `fa-brands fa-${name}`;
+              if (!existingSet.has(cls) && !discoveredEntries.has(cls)) {
+                discoveredEntries.set(cls, { c: cls, n: name, cat: 'brand' });
+              }
+            } else if (hasRegular) {
+              const cls = `fa-regular fa-${name}`;
+              if (!existingSet.has(cls) && !discoveredEntries.has(cls)) {
+                discoveredEntries.set(cls, { c: cls, n: `${name}-reg`, cat: 'regular' });
+              }
+            } else if (hasSolid) {
+              const cls = `fa-solid fa-${name}`;
+              if (!existingSet.has(cls) && !discoveredEntries.has(cls)) {
+                discoveredEntries.set(cls, { c: cls, n: name, cat: classifyCategory(name) });
+              }
+            } else {
+              for (const [prefix, catVal, suffix] of [
+                ['fa-solid', classifyCategory(name), name],
+                ['fa-regular', 'regular', `${name}-reg`],
+                ['fa-brands', 'brand', name]
+              ]) {
+                const cls = `${prefix} fa-${name}`;
+                if (!existingSet.has(cls) && !discoveredEntries.has(cls)) {
+                  discoveredEntries.set(cls, { c: cls, n: suffix, cat: catVal });
+                }
+              }
+            }
+          }
+        }
+      };
+
+      let scannedViaCssom = false;
+      try {
+        for (const sheet of Array.from(document.styleSheets)) {
+          let rules;
+          try {
+            rules = sheet.cssRules;
+          } catch (e) {
+            continue;
+          }
+          if (!rules) continue;
+          let sheetHasFa = false;
+          for (const rule of Array.from(rules)) {
+            if (!rule.selectorText || !rule.style || !rule.style.content) continue;
+            if (!rule.selectorText.includes('::before') && !rule.selectorText.includes(':before')) continue;
+            if (rule.selectorText.includes('.fa-')) {
+              sheetHasFa = true;
+              parseCssTextForFa(`${rule.selectorText} { content: ${rule.style.content}; }`);
+            }
+          }
+          if (sheetHasFa) scannedViaCssom = true;
+        }
+      } catch (err) {
+        console.warn('FA stylesheet scan skipped:', err);
+      }
+
+      if (!scannedViaCssom || discoveredEntries.size < 500) {
+        const faLink = document.getElementById('faStylesheet');
+        const faHref = (faLink && faLink.href) || 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css';
+        try {
+          const resp = await fetch(faHref, { mode: 'cors' });
+          if (resp.ok) {
+            const rawCss = await resp.text();
+            parseCssTextForFa(rawCss);
+          }
+        } catch (fetchErr) {
+          console.warn('FA raw CSS fetch fallback skipped:', fetchErr);
+        }
+      }
+
+      const added = Array.from(discoveredEntries.values());
+      if (added.length > 0) {
+        ICON_DB = [...ICON_DB, ...added];
+      }
+
+      detectBrokenIconsNow();
+      updateBrokenIconsUi();
+    }
+
+    const PALETTE_STORAGE_KEY = 'honda_osamu_bg_palette_v1';
+    const DEFAULT_PALETTE = ['#1d4ed8', '#0f172a', '#0284c7', '#dc2626', '#059669', '#7c3aed'];
+
+    function loadSavedPalette() {
+      try {
+        const raw = localStorage.getItem(PALETTE_STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(PALETTE_STORAGE_KEY, JSON.stringify(DEFAULT_PALETTE));
+          return [...DEFAULT_PALETTE];
+        }
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      } catch (e) {}
+      return [...DEFAULT_PALETTE];
+    }
+
+    function persistSavedPalette(list) {
+      try {
+        localStorage.setItem(PALETTE_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function normalizeHexColor(input) {
+      if (!input) return null;
+      let s = input.trim();
+      if (!s.startsWith('#')) s = '#' + s;
+      if (/^#[0-9a-fA-F]{3}$/.test(s)) {
+        s = '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3];
+      }
+      if (/^#[0-9a-fA-F]{6}$/.test(s)) {
+        return s.toLowerCase();
+      }
+      return null;
+    }
+
+    const state = {
+      appName: 'HondaStudio',
+      iconClass: 'fa-solid fa-code',
+      category: 'all',
+      search: '',
+      angle: 0,
+      flipH: false,
+      flipV: false,
+      animation: '',
+      includeCssAnimation: true,
+      angle2: 0,
+      flipH2: false,
+      flipV2: false,
+      animation2: '',
+      scale: 100,
+      pwaScale: 86,
+      fgColor: '#ffffff',
+      bgColor: '#1d4ed8',
+      savedPalette: loadSavedPalette(),
+      hiddenIcons: new Set(),
+      brokenIcons: new Set(),
+      hideBrokenBulk: false,
+      gachaTargetSlot: '1',
+      colorTarget: 'bg',
+      transparentBg: false,
+      badgeShape: 'rounded-sq',
+      buttonWidthMode: 'auto',
+      dualFaEnabled: false,
+      activeFaSlot: 1,
+      icon1Scale: 100,
+      icon2Scale: 55,
+      icon2Class: 'fa-solid fa-bolt',
+      icon2Color: '#38bdf8',
+      dualBalanceX: 0,
+      dualOffsetY: 0,
+      extPngPath: './icon-512.png',
+      stackLayerEnabled: false,
+      subIconClass: 'fa-solid fa-bolt',
+      subIconScale: 55,
+      buttonLabel: 'DEPLOY SYSTEM',
+      latestPngDataUrl: '',
+      latestSolidBgDataUrl: ''
+    };
+
+    const el = {
+      appNameInput: document.getElementById('appNameInput'),
+      appNameCount: document.getElementById('appNameCount'),
+      clearAppNameBtn: document.getElementById('clearAppNameBtn'),
+      iconGrid: document.getElementById('iconGrid'),
+      iconSearch: document.getElementById('iconSearch'),
+      clearSearchBtn: document.getElementById('clearSearchBtn'),
+      iconCountLabel: document.getElementById('iconCountLabel'),
+      iconTotalLabel: document.getElementById('iconTotalLabel'),
+      loadMoreIconsBtn: document.getElementById('loadMoreIconsBtn'),
+      selectedBadge: document.getElementById('selectedBadge'),
+      hideCurrentIconBtn: document.getElementById('hideCurrentIconBtn'),
+      restoreHiddenIconsBtn: document.getElementById('restoreHiddenIconsBtn'),
+      hiddenCountLabel: document.getElementById('hiddenCountLabel'),
+      brokenIconCountLabel: document.getElementById('brokenIconCountLabel'),
+      toggleHideBrokenBtn: document.getElementById('toggleHideBrokenBtn'),
+      toggleHideBrokenLabel: document.getElementById('toggleHideBrokenLabel'),
+      excludeAllBrokenBtn: document.getElementById('excludeAllBrokenBtn'),
+      excludeAllBrokenCount: document.getElementById('excludeAllBrokenCount'),
+      bulkExcludeBrokenCatalogBtn: document.getElementById('bulkExcludeBrokenCatalogBtn'),
+      catalogBrokenCount: document.getElementById('catalogBrokenCount'),
+      customClassInput: document.getElementById('customClassInput'),
+      applyCustomBtn: document.getElementById('applyCustomBtn'),
+      previewBadgeBox: document.getElementById('previewBadgeBox'),
+      previewIconEl: document.getElementById('previewIconEl'),
+      transformReadout: document.getElementById('transformReadout'),
+      liveHtmlButton: document.getElementById('liveHtmlButton'),
+      liveBtnIcon: document.getElementById('liveBtnIcon'),
+      liveBtnText: document.getElementById('liveBtnText'),
+      buttonLabelInput: document.getElementById('buttonLabelInput'),
+      pwaPreviewSquare: document.getElementById('pwaPreviewSquare'),
+      pwaPreviewCircle: document.getElementById('pwaPreviewCircle'),
+      stagePwaScaleSlider: document.getElementById('stagePwaScaleSlider'),
+      stagePwaScaleValue: document.getElementById('stagePwaScaleValue'),
+      pwaMiniThumb: document.getElementById('pwaMiniThumb'),
+      base64SizeInfo: document.getElementById('base64SizeInfo'),
+      angleSlider: document.getElementById('angleSlider'),
+      angleValue: document.getElementById('angleValue'),
+      flipHBtn: document.getElementById('flipHBtn'),
+      flipVBtn: document.getElementById('flipVBtn'),
+      scaleSlider: document.getElementById('scaleSlider'),
+      scaleValue: document.getElementById('scaleValue'),
+      pwaScaleSlider: document.getElementById('pwaScaleSlider'),
+      pwaScaleValue: document.getElementById('pwaScaleValue'),
+      fgColorPicker: document.getElementById('fgColorPicker'),
+      bgColorPicker: document.getElementById('bgColorPicker'),
+      bgHexInput: document.getElementById('bgHexInput'),
+      saveBgColorBtn: document.getElementById('saveBgColorBtn'),
+      savedBgPaletteGrid: document.getElementById('savedBgPaletteGrid'),
+      paletteCountLabel: document.getElementById('paletteCountLabel'),
+      codeOutputItag: document.getElementById('codeOutputItag'),
+      codeOutputCss: document.getElementById('codeOutputCss'),
+      codeOutputInput: document.getElementById('codeOutputInput'),
+      codeOutputButton: document.getElementById('codeOutputButton'),
+      codeOutputManifest: document.getElementById('codeOutputManifest'),
+      codeOutputApple: document.getElementById('codeOutputApple'),
+      codeOutputDataUriOnly: document.getElementById('codeOutputDataUriOnly'),
+      glyphProbe: document.getElementById('glyphProbe'),
+      pwaCanvas: document.getElementById('pwaCanvas'),
+      solidBgCanvas: document.getElementById('solidBgCanvas'),
+      toast: document.getElementById('toast'),
+      toastMsg: document.getElementById('toastMsg'),
+      printIconBadgeBox: document.getElementById('printIconBadgeBox'),
+      printReportIcon: document.getElementById('printReportIcon')
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      el.toastMsg.textContent = msg;
+      el.toast.classList.remove('opacity-0', 'translate-y-4');
+      el.toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.toast.classList.remove('opacity-100', 'translate-y-0');
+        el.toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2200);
+    }
+
+    function copyTextToClipboard(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('コピーしました！');
+      } catch (e) {
+        showToast('コピー失敗');
+      }
+    }
+
+    function getFormattedTimestamp() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function setPwaScale(rawVal) {
+      const clamped = Math.min(86, Math.max(30, Number(rawVal) || 86));
+      state.pwaScale = clamped;
+      el.pwaScaleSlider.value = clamped;
+      el.pwaScaleValue.textContent = `${clamped}%`;
+      el.stagePwaScaleSlider.value = clamped;
+      el.stagePwaScaleValue.textContent = `${clamped}%`;
+      updateAll();
+    }
+
+    function getActiveColorHex() {
+      if (state.colorTarget === 'fg') return state.fgColor;
+      if (state.colorTarget === 'fg2') return state.icon2Color;
+      return state.bgColor;
+    }
+
+    function setActiveColor(hex, syncHexField = true) {
+      const norm = normalizeHexColor(hex);
+      if (!norm) return false;
+      if (state.colorTarget === 'fg') {
+        state.fgColor = norm;
+        el.fgColorPicker.value = norm;
+      } else if (state.colorTarget === 'fg2') {
+        state.icon2Color = norm;
+        const p2 = document.getElementById('dualIcon2ColorPicker');
+        if (p2) p2.value = norm;
+      } else {
+        state.bgColor = norm;
+      }
+      el.bgColorPicker.value = norm;
+      if (syncHexField) el.bgHexInput.value = norm;
+      renderSavedPalette();
+      updateAll();
+      return true;
+    }
+
+    function setColorTargetMode(mode) {
+      state.colorTarget = mode;
+      document.querySelectorAll('.color-target-btn').forEach(b => {
+        const isTarget = b.dataset.colorTarget === mode;
+        if (isTarget) {
+          b.className = 'color-target-btn px-2 py-0.5 rounded-lg bg-blue-700 text-white font-bold transition';
+        } else {
+          b.className = `color-target-btn px-2 py-0.5 rounded-lg ${b.dataset.colorTarget === 'fg2' ? 'text-cyan-300' : 'text-slate-300'} hover:text-white transition`;
+        }
+      });
+      const labelMap = { bg: '背景', fg: '1つ目文字色', fg2: '2つ目文字色' };
+      const label = labelMap[mode] || '背景';
+      const targetLabelEl = document.getElementById('activeColorTargetLabel');
+      const modeHintEl = document.getElementById('paletteModeHint');
+      if (targetLabelEl) targetLabelEl.textContent = label;
+      if (modeHintEl) modeHintEl.textContent = label;
+      const curHex = getActiveColorHex();
+      el.bgColorPicker.value = curHex;
+      el.bgHexInput.value = curHex;
+      renderSavedPalette();
+    }
+
+    function setActiveFaSlot(slotNum) {
+      state.activeFaSlot = slotNum === 2 ? 2 : 1;
+      document.querySelectorAll('.fa-slot-btn').forEach(btn => {
+        const active = Number(btn.dataset.faSlot) === state.activeFaSlot;
+        btn.className = active
+          ? 'fa-slot-btn px-2 py-0.5 rounded bg-blue-700 text-white font-bold transition'
+          : 'fa-slot-btn px-2 py-0.5 rounded text-slate-300 hover:text-white transition';
+      });
+      const card1 = document.getElementById('dualCard1');
+      const card2 = document.getElementById('dualCard2');
+      const b1 = document.getElementById('dualSlot1Badge');
+      const b2 = document.getElementById('dualSlot2Badge');
+      if (card1 && card2) {
+        if (state.activeFaSlot === 1) {
+          card1.className = 'fa-slot-card cursor-pointer bg-blue-950/60 p-2 rounded-lg border-2 border-cyan-400 space-y-1.5 transition';
+          card2.className = 'fa-slot-card cursor-pointer bg-slate-900/90 p-2 rounded-lg border border-slate-700 hover:border-cyan-400/60 space-y-1.5 transition';
+          if (b1) b1.classList.remove('hidden');
+          if (b2) b2.classList.add('hidden');
+        } else {
+          card2.className = 'fa-slot-card cursor-pointer bg-blue-950/60 p-2 rounded-lg border-2 border-cyan-400 space-y-1.5 transition';
+          card1.className = 'fa-slot-card cursor-pointer bg-slate-900/90 p-2 rounded-lg border border-slate-700 hover:border-cyan-400/60 space-y-1.5 transition';
+          if (b2) b2.classList.remove('hidden');
+          if (b1) b1.classList.add('hidden');
+        }
+      }
+      el.customClassInput.value = state.activeFaSlot === 2 ? state.icon2Class : state.iconClass;
+      syncTransformControlsFromActiveSlot();
+      if (state.colorTarget === 'fg' || state.colorTarget === 'fg2') {
+        setColorTargetMode(state.activeFaSlot === 2 ? 'fg2' : 'fg');
+      }
+      renderIconGrid(false);
+      updateAll();
+    }
+
+    function syncTransformControlsFromActiveSlot() {
+      const isSlot2 = state.dualFaEnabled && state.activeFaSlot === 2;
+      const curAngle = isSlot2 ? state.angle2 : state.angle;
+      const curFlipH = isSlot2 ? state.flipH2 : state.flipH;
+      const curFlipV = isSlot2 ? state.flipV2 : state.flipV;
+      const curAnim = isSlot2 ? state.animation2 : state.animation;
+
+      const slotBadge = document.getElementById('transformSlotBadge');
+      if (slotBadge) {
+        slotBadge.classList.toggle('hidden', !state.dualFaEnabled);
+        slotBadge.textContent = isSlot2 ? '対象: 2つ目 (右/重ね)' : '対象: 1つ目 (左/基準)';
+      }
+
+      el.angleSlider.value = curAngle;
+      el.angleValue.textContent = `${curAngle}°`;
+      el.flipHBtn.classList.toggle('bg-blue-700', curFlipH);
+      el.flipHBtn.classList.toggle('text-white', curFlipH);
+      el.flipVBtn.classList.toggle('bg-blue-700', curFlipV);
+      el.flipVBtn.classList.toggle('text-white', curFlipV);
+
+      document.querySelectorAll('.anim-btn').forEach(b => {
+        const active = b.dataset.anim === curAnim;
+        b.className = active
+          ? 'anim-btn py-1 rounded-lg bg-blue-700 text-white text-[10px] font-mono font-semibold border border-cyan-400/50'
+          : 'anim-btn py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-mono border border-slate-700';
+      });
+    }
+
+    function setBgColor(hex, syncHexField = true) {
+      return setActiveColor(hex, syncHexField);
+    }
+
+    function renderSavedPalette() {
+      el.paletteCountLabel.textContent = `${state.savedPalette.length}色`;
+      el.savedBgPaletteGrid.innerHTML = '';
+
+      if (state.savedPalette.length === 0) {
+        const empty = document.createElement('span');
+        empty.className = 'text-[10px] font-mono text-slate-500';
+        empty.textContent = '「保存」ボタンで#カラーを追加';
+        el.savedBgPaletteGrid.appendChild(empty);
+        return;
+      }
+
+      state.savedPalette.forEach((hex, idx) => {
+        const isActive = getActiveColorHex().toLowerCase() === hex.toLowerCase();
+        const wrap = document.createElement('div');
+        wrap.className = `group relative inline-flex items-center gap-1 pl-1.5 pr-1 py-0.5 rounded-lg border text-[10px] font-mono cursor-pointer transition ${
+          isActive
+            ? 'bg-blue-950/90 border-cyan-400 text-cyan-200 ring-1 ring-cyan-400/70'
+            : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-blue-400'
+        }`;
+
+        const dot = document.createElement('span');
+        dot.className = 'w-3.5 h-3.5 rounded-full border border-white/30 shrink-0';
+        dot.style.backgroundColor = hex;
+
+        const label = document.createElement('span');
+        label.textContent = hex;
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.title = `${hex} をパレットから削除`;
+        delBtn.className = 'ml-0.5 px-1 rounded text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition';
+        delBtn.innerHTML = '&times;';
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.savedPalette.splice(idx, 1);
+          persistSavedPalette(state.savedPalette);
+          renderSavedPalette();
+          showToast(`${hex} をパレットから削除しました`);
+        });
+
+        wrap.addEventListener('click', () => {
+          setActiveColor(hex, true);
+          const modeLabels = { bg: '背景カラー', fg: '1つ目文字色', fg2: '2つ目文字色' };
+          showToast(`${modeLabels[state.colorTarget] || 'カラー'} ${hex} を適用しました`);
+        });
+
+        wrap.appendChild(dot);
+        wrap.appendChild(label);
+        wrap.appendChild(delBtn);
+        el.savedBgPaletteGrid.appendChild(wrap);
+      });
+    }
+
+    function extractGlyphInfo(faClass) {
+      el.glyphProbe.className = faClass;
+      const beforeStyle = window.getComputedStyle(el.glyphProbe, '::before');
+      const baseStyle = window.getComputedStyle(el.glyphProbe);
+      let rawContent = beforeStyle.getPropertyValue('content');
+      const fontFamily = beforeStyle.getPropertyValue('font-family') || baseStyle.getPropertyValue('font-family') || '"Font Awesome 6 Free"';
+      const fontWeight = beforeStyle.getPropertyValue('font-weight') || baseStyle.getPropertyValue('font-weight') || '900';
+
+      let charStr = '';
+      if (rawContent && rawContent !== 'none' && rawContent !== 'normal') {
+        const unquoted = rawContent.replace(/^["']|["']$/g, '');
+        if (unquoted.length > 0) charStr = unquoted;
+      }
+      const codePoint = charStr.codePointAt(0) || 0xf121;
+      const hex = codePoint.toString(16).toLowerCase();
+      return { charStr, hex, fontFamily, fontWeight };
+    }
+
+    function updateHiddenRestoreUi() {
+      syncExclusionCounters();
+    }
+
+    function detectBrokenIconsNow() {
+      const vCanvas = document.getElementById('verifyCanvas');
+      const vCtx = vCanvas ? vCanvas.getContext('2d', { willReadFrequently: true }) : null;
+      const probe = createVerificationProbe();
+
+      // 各フォントファミリ＆ウェイトごとの「未定義PUAコードポイント()／豆腐(�, □, ✕)」基準シグネチャをキャッシュ
+      const fontMissingCache = new Map();
+      const getFontMissingSignatures = (ff, fw) => {
+        const key = `${fw}|${ff}`;
+        if (fontMissingCache.has(key)) return fontMissingCache.get(key);
+        const sigs = vCtx ? [
+          computeGlyphSignature(vCtx, '\ue000', fw, ff),
+          computeGlyphSignature(vCtx, '\uf8ff', fw, ff),
+          computeGlyphSignature(vCtx, '\ufffd', fw, ff),
+          computeGlyphSignature(vCtx, '\u25a1', fw, ff),
+          computeGlyphSignature(vCtx, '\u2715', fw, ff)
+        ].filter(s => s && s.litPixels > 0) : [];
+        fontMissingCache.set(key, sigs);
+        return sigs;
+      };
+
+      const detected = new Set();
+      let validCount = 0;
+
+      // 全 ICON_DB 項目（最大7,300+件）について実際の ::before content・フォント実在・PUA未定義豆腐一致を検証
+      for (let i = 0; i < ICON_DB.length; i++) {
+        const item = ICON_DB[i];
+        if (!item || !item.c) continue;
+        const cls = item.c.trim();
+        probe.className = cls;
+        const st = window.getComputedStyle(probe, '::before');
+        const raw = st.getPropertyValue('content');
+        const unquoted = (raw || '').replace(/^["']|["']$/g, '');
+        const ff = st.getPropertyValue('font-family') || '"Font Awesome 6 Free"';
+        const fw = st.getPropertyValue('font-weight') || '900';
+
+        // 1. ::before content が無い / 空文字
+        if (!raw || raw === 'none' || raw === 'normal' || !unquoted) {
+          detected.add(cls);
+          continue;
+        }
+        // 2. 明らかな置換文字・バツ印・豆腐文字
+        if (/[\ufffd\u25a1\u2715\u2716\u00d7□✕×]/.test(unquoted)) {
+          detected.add(cls);
+          continue;
+        }
+        // 3. 指定スタイル(Solid 900 / Regular 400 / Brands 400)のフォント自体が未読込
+        if (!isFontFamilyLoaded(ff, fw)) {
+          detected.add(cls);
+          continue;
+        }
+        // 4. ブランドアイコンなのに Brands フォントが割り当てられていない / Freeアイコンなのに Free フォントが割り当てられていない
+        if (cls.startsWith('fa-brands') && !/brands/i.test(ff)) {
+          detected.add(cls);
+          continue;
+        }
+        if ((cls.startsWith('fa-solid') || cls.startsWith('fa-regular')) && !/free/i.test(ff)) {
+          detected.add(cls);
+          continue;
+        }
+
+        // 5. Canvas上で描画し、空白(0px)または同フォントの未定義グリフ(//豆腐)と完全一致するかを判定
+        if (vCtx) {
+          const sig = computeGlyphSignature(vCtx, unquoted, fw, ff);
+          if (sig.litPixels < 4 || sig.bboxW <= 1 || sig.bboxH <= 1) {
+            detected.add(cls);
+            continue;
+          }
+          const missingSigs = getFontMissingSignatures(ff, fw);
+          let matchedMissing = false;
+          for (const mSig of missingSigs) {
+            const pxDiff = Math.abs(sig.litPixels - mSig.litPixels);
+            const sizeDiff = Math.abs(sig.bboxW - mSig.bboxW) + Math.abs(sig.bboxH - mSig.bboxH);
+            const centerDiff = Math.hypot(sig.cx - mSig.cx, sig.cy - mSig.cy);
+            if (pxDiff <= 1 && sizeDiff <= 1 && centerDiff <= 0.8) {
+              matchedMissing = true;
+              break;
+            }
+          }
+          if (matchedMissing) {
+            detected.add(cls);
+            continue;
+          }
+        }
+        validCount++;
+      }
+
+      probe.remove();
+
+      if (validCount < 5 || detected.size >= ICON_DB.length) {
+        state.brokenIcons.clear();
+      } else {
+        state.brokenIcons = detected;
+      }
+      return state.brokenIcons;
+    }
+
+    function syncExclusionCounters() {
+      const exclCount = state.hiddenIcons.size;
+      const brokenCount = state.brokenIcons.size;
+      if (el.hiddenCountLabel) el.hiddenCountLabel.textContent = exclCount;
+      if (el.restoreHiddenIconsBtn) {
+        el.restoreHiddenIconsBtn.classList.toggle('hidden', exclCount === 0);
+      }
+      const catExcl = document.getElementById('catalogExcludedCount');
+      const gachaExcl = document.getElementById('gachaExcludedCount');
+      const statusExcl = document.getElementById('statusExcludedCount');
+      if (catExcl) catExcl.textContent = exclCount;
+      if (gachaExcl) gachaExcl.textContent = exclCount;
+      if (statusExcl) statusExcl.textContent = exclCount;
+      if (el.brokenIconCountLabel) el.brokenIconCountLabel.textContent = brokenCount;
+      if (el.excludeAllBrokenCount) el.excludeAllBrokenCount.textContent = brokenCount;
+      if (el.catalogBrokenCount) el.catalogBrokenCount.textContent = brokenCount;
+    }
+
+    function updateBrokenIconsUi() {
+      syncExclusionCounters();
+      if (el.toggleHideBrokenBtn && el.toggleHideBrokenLabel) {
+        el.toggleHideBrokenBtn.setAttribute('aria-pressed', String(state.hideBrokenBulk));
+        if (state.hideBrokenBulk) {
+          el.toggleHideBrokenBtn.className = 'px-2 py-0.5 rounded-lg bg-amber-600 text-slate-950 border border-amber-300 text-[9px] font-bold transition';
+          el.toggleHideBrokenLabel.textContent = '読込不良 非表示中 (押して解除)';
+        } else {
+          el.toggleHideBrokenBtn.className = 'px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-amber-900/80 text-amber-300 border border-amber-500/40 text-[9px] font-bold transition';
+          el.toggleHideBrokenLabel.textContent = '読込不良を一括非表示';
+        }
+      }
+    }
+
+    function getLoadableGachaPool() {
+      // 除外済（state.hiddenIcons）と描画不良（state.brokenIcons）を厳密に除外したプールを返す
+      return ICON_DB.filter(item =>
+        item &&
+        item.c &&
+        !state.hiddenIcons.has(item.c.trim()) &&
+        !state.brokenIcons.has(item.c.trim())
+      );
+    }
+
+    const JA_ICON_SYNONYMS = {
+      'コード': ['code', 'file-code', 'laptop-code', 'terminal'],
+      'プログラミング': ['code', 'terminal', 'bug', 'laptop-code', 'python', 'javascript', 'react', 'git'],
+      '端末': ['terminal', 'desktop', 'laptop', 'mobile'],
+      'バグ': ['bug', 'bug-slash'],
+      'データベース': ['database', 'server'],
+      'サーバー': ['server', 'database', 'cloud'],
+      'クラウド': ['cloud', 'cloud-arrow-up', 'cloud-arrow-down'],
+      '鍵': ['key', 'lock', 'shield'],
+      'ロック': ['lock', 'key', 'shield'],
+      'セキュリティ': ['shield', 'lock', 'key'],
+      '盾': ['shield', 'shield-halved'],
+      '星': ['star', 'gem', 'sparkles'],
+      'ハート': ['heart'],
+      '好き': ['heart', 'star', 'thumbs-up'],
+      'ベル': ['bell'],
+      '通知': ['bell', 'envelope'],
+      'ブックマーク': ['bookmark'],
+      '保存': ['bookmark', 'download', 'floppy-disk'],
+      'ダウンロード': ['download', 'cloud-arrow-down'],
+      'フォルダ': ['folder', 'folder-open'],
+      'ファイル': ['file', 'file-lines', 'file-pdf', 'file-code', 'file-excel', 'file-word', 'file-csv'],
+      '書類': ['file', 'file-lines', 'clipboard', 'invoice'],
+      '紙': ['file', 'file-lines', 'print'],
+      '印刷': ['print'],
+      'メール': ['envelope', 'paper-plane'],
+      '手紙': ['envelope', 'paper-plane'],
+      '送信': ['paper-plane', 'share', 'upload'],
+      'カレンダー': ['calendar', 'calendar-days', 'clock'],
+      '日付': ['calendar', 'calendar-days'],
+      '時計': ['clock'],
+      '時間': ['clock', 'calendar'],
+      '計算': ['calculator'],
+      '電卓': ['calculator'],
+      'グラフ': ['chart-line', 'chart-pie', 'chart-bar'],
+      'チャート': ['chart-line', 'chart-pie', 'chart-bar'],
+      '分析': ['chart-line', 'chart-bar', 'magnifying-glass'],
+      '会社': ['building', 'briefcase'],
+      '仕事': ['briefcase', 'building', 'clipboard'],
+      '名刺': ['address-card', 'id-card', 'user'],
+      '龍': ['dragon'],
+      'ドラゴン': ['dragon'],
+      '竜': ['dragon'],
+      '動物': ['paw', 'cat', 'dog', 'fish', 'bird', 'horse', 'frog', 'hippo', 'otter', 'crow', 'dove', 'spider'],
+      '猫': ['cat', 'paw'],
+      'ネコ': ['cat', 'paw'],
+      '犬': ['dog', 'paw'],
+      'イヌ': ['dog', 'paw'],
+      '魚': ['fish', 'shrimp'],
+      '鳥': ['bird', 'crow', 'dove', 'feather'],
+      '虫': ['bug', 'spider', 'mosquito', 'locust', 'worm'],
+      'クモ': ['spider'],
+      '馬': ['horse'],
+      'カエル': ['frog'],
+      '足跡': ['paw'],
+      'ロボット': ['robot', 'microchip'],
+      'AI': ['robot', 'microchip', 'atom'],
+      '宇宙': ['rocket', 'satellite', 'globe', 'moon', 'sun', 'star'],
+      'ロケット': ['rocket'],
+      '人工衛星': ['satellite', 'satellite-dish'],
+      '地球': ['globe'],
+      '世界': ['globe', 'map', 'compass'],
+      '地図': ['map', 'location-dot', 'compass'],
+      'ピン': ['location-dot', 'map-pin'],
+      '場所': ['location-dot', 'map', 'house'],
+      'コンパス': ['compass'],
+      '車': ['car', 'truck', 'bus'],
+      'クルマ': ['car', 'truck'],
+      'トラック': ['truck'],
+      '飛行機': ['plane', 'rocket'],
+      '船': ['ship', 'anchor'],
+      '電車': ['train', 'subway'],
+      '道': ['road'],
+      '道路': ['road'],
+      '雷': ['bolt', 'cloud-bolt'],
+      '稲妻': ['bolt'],
+      '炎': ['fire', 'flame'],
+      '火': ['fire'],
+      '科学': ['flask', 'atom'],
+      '実験': ['flask', 'atom'],
+      '原子': ['atom'],
+      'ネット': ['wifi', 'globe', 'network-wired'],
+      '無線': ['wifi', 'bluetooth'],
+      'プラグ': ['plug', 'bolt'],
+      '電源': ['plug', 'power-off', 'bolt'],
+      '設定': ['gear', 'gears', 'sliders', 'wrench'],
+      '歯車': ['gear', 'gears'],
+      '調整': ['sliders', 'gear'],
+      'ユーザー': ['user', 'users'],
+      '人': ['user', 'users'],
+      '家': ['house', 'home'],
+      'ホーム': ['house', 'home'],
+      '検索': ['magnifying-glass', 'search'],
+      '虫眼鏡': ['magnifying-glass', 'search'],
+      'QR': ['qrcode'],
+      'ゲーム': ['gamepad'],
+      'カメラ': ['camera'],
+      '写真': ['camera', 'image'],
+      '音楽': ['music', 'headphones', 'volume-high'],
+      '更新': ['rotate', 'sync', 'arrows-rotate'],
+      '同期': ['rotate', 'sync'],
+      'チェック': ['check', 'circle-check', 'square-check'],
+      '完了': ['check', 'circle-check'],
+      'バツ': ['xmark', 'circle-xmark'],
+      '削除': ['trash', 'xmark'],
+      'ゴミ箱': ['trash'],
+      '編集': ['pen', 'pencil', 'file-pen'],
+      '追加': ['plus', 'circle-plus'],
+      '矢印': ['arrow-right', 'arrow-left', 'arrow-up', 'arrow-down', 'chevron-right'],
+      '再生': ['play', 'circle-play'],
+      '停止': ['stop', 'pause'],
+      '光': ['sun', 'lightbulb', 'bolt'],
+      '太陽': ['sun'],
+      '月': ['moon'],
+      '電球': ['lightbulb'],
+      'アイデア': ['lightbulb', 'sparkles'],
+      '宝石': ['gem'],
+      'コピー': ['copy', 'clone'],
+      '貼り付け': ['paste', 'clipboard'],
+      '丸': ['circle', 'dot-circle'],
+      '四角': ['square']
+    };
+
+    function expandSearchTerms(rawQuery) {
+      const q = rawQuery.trim().toLowerCase();
+      if (!q) return [];
+      const terms = new Set([q]);
+      Object.entries(JA_ICON_SYNONYMS).forEach(([jaWord, enList]) => {
+        if (jaWord.includes(q) || q.includes(jaWord)) {
+          enList.forEach(t => terms.add(t.toLowerCase()));
+        }
+      });
+      return Array.from(terms);
+    }
+
+    function renderIconGrid(resetLimit = false) {
+      if (resetLimit) renderedLimit = 120;
+      if (state.brokenIcons.size === 0) {
+        detectBrokenIconsNow();
+      }
+      updateHiddenRestoreUi();
+      updateBrokenIconsUi();
+
+      const q = state.search.trim().toLowerCase();
+      el.clearSearchBtn.classList.toggle('hidden', q.length === 0);
+
+      const totalVisible = ICON_DB.filter(item =>
+        !state.hiddenIcons.has(item.c) && (!state.hideBrokenBulk || !state.brokenIcons.has(item.c))
+      ).length;
+
+      let items = ICON_DB.filter(item => {
+        if (state.hiddenIcons.has(item.c)) return false;
+        if (state.hideBrokenBulk && state.brokenIcons.has(item.c)) return false;
+        const matchCat = state.category === 'all' || item.cat === state.category;
+        const searchTerms = expandSearchTerms(q);
+        const matchSearch = searchTerms.length === 0 || searchTerms.some(term => item.n.toLowerCase().includes(term) || item.c.toLowerCase().includes(term));
+        return matchCat && matchSearch;
+      });
+
+      if (items.length === 0) {
+        el.iconCountLabel.textContent = 0;
+        el.iconTotalLabel.textContent = totalVisible;
+        el.iconGrid.innerHTML = `
+          <div class="col-span-full py-5 px-3 text-center space-y-2 bg-slate-950/70 rounded-xl border border-slate-800">
+            <div class="text-xs font-mono text-slate-300">表示対象のアイコンがありません（除外中: ${state.hiddenIcons.size}件 / 不良非表示: ${state.hideBrokenBulk ? 'ON' : 'OFF'}）</div>
+            <button id="inlineResetExclusionsBtn" type="button" class="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 text-white text-[11px] font-bold transition">
+              除外・非表示を解除して一覧を表示
+            </button>
+          </div>
+        `;
+        const inlineBtn = document.getElementById('inlineResetExclusionsBtn');
+        if (inlineBtn) {
+          inlineBtn.addEventListener('click', () => {
+            state.hiddenIcons.clear();
+            state.brokenIcons.clear();
+            state.hideBrokenBulk = false;
+            state.category = 'all';
+            state.search = '';
+            el.iconSearch.value = '';
+            persistHiddenIcons(state.hiddenIcons);
+            renderIconGrid(true);
+            updateAll();
+            showToast('除外・非表示を解除して全アイコンを表示しました');
+          });
+        }
+        el.loadMoreIconsBtn.classList.add('hidden');
+        return;
+      }
+
+      el.iconCountLabel.textContent = items.length;
+      el.iconTotalLabel.textContent = totalVisible;
+      el.iconGrid.innerHTML = '';
+
+      const slice = items.slice(0, renderedLimit);
+      const frag = document.createDocumentFragment();
+
+      slice.forEach(item => {
+        const isBroken = state.brokenIcons.has(item.c);
+        const activeTargetCls = (state.dualFaEnabled && state.activeFaSlot === 2)
+          ? state.icon2Class.trim()
+          : state.iconClass.trim();
+        const isSelected = activeTargetCls === item.c;
+        const isOtherSlot = state.dualFaEnabled && !isSelected && (
+          (state.activeFaSlot === 2 ? state.iconClass.trim() : state.icon2Class.trim()) === item.c
+        );
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.faClass = item.c;
+        btn.title = `${item.c}${isBroken ? ' [読込不良]' : ''}`;
+        btn.className = `relative p-2 rounded-xl border flex flex-col items-center justify-center gap-1 transition active:scale-95 ${
+          isSelected
+            ? 'bg-blue-700 border-cyan-300 text-white shadow-lg'
+            : isOtherSlot
+              ? 'bg-slate-900 border-cyan-500/50 text-cyan-200'
+              : isBroken
+                ? 'bg-rose-950/30 border-rose-500/40 text-rose-200/80 hover:text-white'
+                : 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white'
+        }`;
+        const slotTag = state.dualFaEnabled
+          ? (isSelected ? `<span class="absolute top-0.5 right-0.5 text-[8px] font-mono px-1 rounded bg-cyan-400 text-slate-950 font-bold">${state.activeFaSlot}</span>`
+            : isOtherSlot ? `<span class="absolute top-0.5 right-0.5 text-[8px] font-mono px-1 rounded bg-slate-700 text-cyan-300">${state.activeFaSlot === 2 ? 1 : 2}</span>` : '')
+          : '';
+        const brokenBadge = isBroken
+          ? `<span class="absolute top-0.5 left-0.5 text-[7px] font-mono px-1 rounded bg-rose-700/90 text-white">ERR</span>`
+          : '';
+        btn.innerHTML = `${slotTag}${brokenBadge}<i class="${item.c} text-base"></i><span class="text-[9px] font-mono truncate w-full text-center">${item.n}</span>`;
+        btn.addEventListener('click', () => {
+          if (state.dualFaEnabled && state.activeFaSlot === 2) {
+            state.icon2Class = item.c;
+            const i2Input = document.getElementById('dualIcon2ClassInput');
+            if (i2Input) i2Input.value = item.c;
+          } else {
+            state.iconClass = item.c;
+          }
+          el.customClassInput.value = item.c;
+          renderIconGrid(false);
+          updateAll();
+        });
+        frag.appendChild(btn);
+      });
+
+      el.iconGrid.appendChild(frag);
+
+      if (items.length > renderedLimit) {
+        el.loadMoreIconsBtn.classList.remove('hidden');
+        el.loadMoreIconsBtn.textContent = `さらに表示する (残り ${items.length - renderedLimit} 種)`;
+      } else {
+        el.loadMoreIconsBtn.classList.add('hidden');
+      }
+    }
+
+    function buildTransformStringFor(angle, flipH, flipV) {
+      const parts = [];
+      if (angle !== 0) parts.push(`rotate(${angle}deg)`);
+      const sx = flipH ? -1 : 1;
+      const sy = flipV ? -1 : 1;
+      if (sx !== 1 || sy !== 1) parts.push(`scale(${sx}, ${sy})`);
+      return parts.join(' ');
+    }
+
+    function buildTransformString() {
+      return buildTransformStringFor(state.angle, state.flipH, state.flipV);
+    }
+
+    function getAnimationCssSnippet(animClass, selectorPrefix = '.icon') {
+      if (!animClass || !state.includeCssAnimation) return '';
+      const tokens = animClass.trim().split(/\s+/).filter(Boolean);
+      const blocks = [];
+
+      if (tokens.includes('fa-spin') || tokens.includes('fa-spin-pulse')) {
+        const isPulse = tokens.includes('fa-spin-pulse');
+        blocks.push(`@keyframes fa-custom-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+${selectorPrefix}.anim-spin {
+  display: inline-block;
+  animation: fa-custom-spin ${isPulse ? '1.2s steps(8, end)' : '2s linear'} infinite;
+}`);
+      }
+      if (tokens.includes('fa-bounce')) {
+        blocks.push(`@keyframes fa-custom-bounce {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  25% { transform: translateY(-8px) scale(0.96, 1.04); }
+  50% { transform: translateY(0) scale(1.04, 0.94); }
+  75% { transform: translateY(-4px) scale(0.98, 1.02); }
+}
+${selectorPrefix}.anim-bounce {
+  display: inline-block;
+  animation: fa-custom-bounce 1.2s ease-in-out infinite;
+}`);
+      }
+      if (tokens.includes('fa-beat')) {
+        blocks.push(`@keyframes fa-custom-beat {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.22); }
+  50% { transform: scale(0.95); }
+  70% { transform: scale(1.14); }
+}
+${selectorPrefix}.anim-beat {
+  display: inline-block;
+  animation: fa-custom-beat 1.1s ease-in-out infinite;
+}`);
+      }
+      if (tokens.includes('fa-shake')) {
+        blocks.push(`@keyframes fa-custom-shake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-12deg); }
+  40% { transform: rotate(10deg); }
+  60% { transform: rotate(-8deg); }
+  80% { transform: rotate(6deg); }
+}
+${selectorPrefix}.anim-shake {
+  display: inline-block;
+  animation: fa-custom-shake 0.9s ease-in-out infinite;
+}`);
+      }
+      if (tokens.includes('fa-fade')) {
+        blocks.push(`@keyframes fa-custom-fade {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+${selectorPrefix}.anim-fade {
+  display: inline-block;
+  animation: fa-custom-fade 1.6s ease-in-out infinite;
+}`);
+      }
+      if (tokens.includes('fa-flip')) {
+        blocks.push(`@keyframes fa-custom-flip {
+  0% { transform: perspective(400px) rotateY(0deg); }
+  100% { transform: perspective(400px) rotateY(360deg); }
+}
+${selectorPrefix}.anim-flip {
+  display: inline-block;
+  animation: fa-custom-flip 1.8s ease-in-out infinite;
+}`);
+      }
+
+      return blocks.join('\n');
+    }
+
+    function renderCanvasWithOptions(canvasEl, glyph, forceOpaqueBg) {
+      const ctx = canvasEl.getContext('2d');
+      const size = 512;
+      ctx.clearRect(0, 0, size, size);
+
+      ctx.save();
+      if (forceOpaqueBg || !state.transparentBg) {
+        ctx.fillStyle = state.bgColor;
+        ctx.fillRect(0, 0, size, size);
+      }
+
+      const safePwaScale = Math.min(86, Math.max(30, Number(state.pwaScale) || 86));
+      const pwaMasterScale = safePwaScale / 100;
+
+      ctx.save();
+      const offset1X = state.dualFaEnabled ? (-state.dualBalanceX * 0.45 * (512 / 112)) : 0;
+      ctx.translate(size / 2 + offset1X, size / 2);
+      ctx.scale(pwaMasterScale, pwaMasterScale);
+      if (state.angle !== 0) ctx.rotate((state.angle * Math.PI) / 180);
+      ctx.scale(state.flipH ? -1 : 1, state.flipV ? -1 : 1);
+
+      const i1ScaleRatio = state.dualFaEnabled ? (state.icon1Scale / 100) : 1;
+      ctx.fillStyle = state.fgColor;
+      const baseFontSize = Math.round(270 * i1ScaleRatio);
+      ctx.font = `${glyph.fontWeight} ${baseFontSize}px ${glyph.fontFamily}`;
+
+      const metrics = ctx.measureText(glyph.charStr);
+      const maxWidth = 310 * i1ScaleRatio;
+      if (metrics.width > maxWidth && maxWidth > 0) {
+        const adjustedSize = Math.floor(baseFontSize * (maxWidth / metrics.width));
+        ctx.font = `${glyph.fontWeight} ${adjustedSize}px ${glyph.fontFamily}`;
+      }
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(glyph.charStr, 0, 8);
+      ctx.restore();
+
+      if (state.dualFaEnabled) {
+        const g2 = extractGlyphInfo(state.icon2Class || 'fa-solid fa-bolt');
+        ctx.save();
+        const scaleFactorTo512 = 512 / 112;
+        const dx = state.dualBalanceX * scaleFactorTo512;
+        const dy = state.dualOffsetY * scaleFactorTo512;
+        ctx.translate(size / 2 + dx, size / 2 + dy);
+        ctx.scale(pwaMasterScale, pwaMasterScale);
+        if (state.angle2 !== 0) ctx.rotate((state.angle2 * Math.PI) / 180);
+        ctx.scale(state.flipH2 ? -1 : 1, state.flipV2 ? -1 : 1);
+
+        const i2ScaleRatio = state.icon2Scale / 100;
+        ctx.fillStyle = state.icon2Color || '#38bdf8';
+        const font2Size = Math.round(270 * i2ScaleRatio);
+        ctx.font = `${g2.fontWeight} ${font2Size}px ${g2.fontFamily}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(g2.charStr, 0, 8);
+        ctx.restore();
+      }
+
+      ctx.restore();
+      return canvasEl.toDataURL('image/png');
+    }
+
+    function renderPwaPngBase64(glyph) {
+      state.latestPngDataUrl = renderCanvasWithOptions(el.pwaCanvas, glyph, false);
+      state.latestSolidBgDataUrl = renderCanvasWithOptions(el.solidBgCanvas, glyph, true);
+      return state.latestPngDataUrl;
+    }
+
+    function updateAll() {
+      const glyph = extractGlyphInfo(state.iconClass);
+      const transformStr = buildTransformString();
+      const effectiveAppName = state.appName.trim() || 'HondaApp';
+
+      const activeBadgeCls = (state.dualFaEnabled && state.activeFaSlot === 2) ? state.icon2Class : state.iconClass;
+      el.selectedBadge.textContent = `${state.dualFaEnabled ? `[${state.activeFaSlot}] ` : ''}${activeBadgeCls.replace(/^fa-(solid|regular|brands)\s+/, '')}`;
+      const mini1 = document.getElementById('dualMiniIcon1');
+      const mini2 = document.getElementById('dualMiniIcon2');
+      const name1 = document.getElementById('dualName1');
+      const name2 = document.getElementById('dualName2');
+      if (mini1) { mini1.className = state.iconClass; mini1.style.color = state.fgColor; }
+      if (mini2) { mini2.className = state.icon2Class || 'fa-solid fa-bolt'; mini2.style.color = state.icon2Color; }
+      if (name1) name1.textContent = state.iconClass.replace(/^fa-(solid|regular|brands)\s+/, '');
+      if (name2) name2.textContent = (state.icon2Class || 'fa-solid fa-bolt').replace(/^fa-(solid|regular|brands)\s+/, '');
+
+      const fgHexReadoutEl = document.getElementById('fgHexReadout');
+      if (fgHexReadoutEl) fgHexReadoutEl.textContent = state.fgColor;
+      const activeHexNow = getActiveColorHex();
+      el.bgColorPicker.value = activeHexNow;
+      if (document.activeElement !== el.bgHexInput) {
+        el.bgHexInput.value = activeHexNow;
+      }
+
+      const transformStr1 = buildTransformStringFor(state.angle, state.flipH, state.flipV);
+      const transformStr2 = buildTransformStringFor(state.angle2, state.flipH2, state.flipV2);
+      const i1Ratio = state.dualFaEnabled ? (state.icon1Scale / 100) : 1;
+      const i2Ratio = state.icon2Scale / 100;
+
+      const i1OffsetX = state.dualFaEnabled ? -Math.round(state.dualBalanceX * 0.45) : 0;
+      const i1Transform = [
+        i1OffsetX !== 0 ? `translateX(${i1OffsetX}px)` : '',
+        transformStr1
+      ].filter(Boolean).join(' ');
+
+      el.previewBadgeBox.style.backgroundColor = state.bgColor;
+      el.previewIconEl.className = `${state.iconClass} ${state.animation}`.trim();
+      el.previewIconEl.style.color = state.fgColor;
+      el.previewIconEl.style.fontSize = `${3.25 * (state.scale / 100) * i1Ratio}rem`;
+      el.previewIconEl.style.transform = i1Transform || 'none';
+
+      const previewOverlayEl = document.getElementById('previewOverlayIconEl');
+      const liveBtnOverlayEl = document.getElementById('liveBtnOverlayIcon');
+      const i2Transform = [
+        (state.dualBalanceX !== 0 || state.dualOffsetY !== 0) ? `translate(${state.dualBalanceX}px, ${state.dualOffsetY}px)` : '',
+        transformStr2
+      ].filter(Boolean).join(' ');
+
+      if (previewOverlayEl) {
+        if (state.dualFaEnabled) {
+          previewOverlayEl.classList.remove('hidden');
+          previewOverlayEl.className = `${state.icon2Class || 'fa-solid fa-bolt'} ${state.animation2} leading-none absolute inset-0 flex items-center justify-center transition-transform duration-150 pointer-events-none`.trim();
+          previewOverlayEl.style.color = state.icon2Color || '#38bdf8';
+          previewOverlayEl.style.fontSize = `${3.25 * (state.scale / 100) * i2Ratio}rem`;
+          previewOverlayEl.style.transform = i2Transform || 'none';
+        } else {
+          previewOverlayEl.classList.add('hidden');
+        }
+      }
+
+      const activeT = (state.dualFaEnabled && state.activeFaSlot === 2) ? transformStr2 : transformStr1;
+      el.transformReadout.textContent = `${activeT || 'none'} | ${state.scale}%${state.dualFaEnabled ? ` | 2重FA (${state.dualBalanceX},${state.dualOffsetY})` : ''}`;
+
+      const btnRatio = 1.0 / 3.25;
+      const btnI1Transform = [
+        i1OffsetX !== 0 ? `translateX(${(i1OffsetX * btnRatio).toFixed(2)}px)` : '',
+        transformStr1
+      ].filter(Boolean).join(' ');
+      const btnI2Transform = [
+        (state.dualBalanceX !== 0 || state.dualOffsetY !== 0) ? `translate(${(state.dualBalanceX * btnRatio).toFixed(2)}px, ${(state.dualOffsetY * btnRatio).toFixed(2)}px)` : '',
+        transformStr2
+      ].filter(Boolean).join(' ');
+
+      el.liveHtmlButton.style.backgroundColor = state.bgColor;
+      el.liveHtmlButton.style.color = state.fgColor;
+      el.liveBtnIcon.className = `${state.iconClass} ${state.animation} leading-none`.trim();
+      el.liveBtnIcon.style.fontSize = `${1.0 * i1Ratio}rem`;
+      el.liveBtnIcon.style.transform = btnI1Transform || 'none';
+
+      if (liveBtnOverlayEl) {
+        if (state.dualFaEnabled) {
+          liveBtnOverlayEl.classList.remove('hidden');
+          liveBtnOverlayEl.className = `${state.icon2Class || 'fa-solid fa-bolt'} ${state.animation2} leading-none absolute inset-0 flex items-center justify-center pointer-events-none`.trim();
+          liveBtnOverlayEl.style.color = state.icon2Color || '#38bdf8';
+          liveBtnOverlayEl.style.fontSize = `${1.0 * i2Ratio}rem`;
+          liveBtnOverlayEl.style.transform = btnI2Transform || 'none';
+        } else {
+          liveBtnOverlayEl.classList.add('hidden');
+        }
+      }
+      el.liveBtnText.textContent = state.buttonLabel;
+
+      const pngUri = renderPwaPngBase64(glyph);
+      const solidBgUri = state.latestSolidBgDataUrl || pngUri;
+      el.pwaPreviewSquare.src = pngUri;
+      el.pwaPreviewCircle.src = pngUri;
+      el.pwaMiniThumb.src = pngUri;
+
+      const kb = Math.round((pngUri.length * 3) / 4 / 1024 * 10) / 10;
+      el.base64SizeInfo.textContent = `512px (${state.pwaScale}%) / ${kb}KB`;
+
+      const fullClass = `${state.iconClass} ${state.animation}`.trim();
+      const isBrand = state.iconClass.includes('fa-brands');
+      const isRegular = state.iconClass.includes('fa-regular');
+      const cssFontFamily = isBrand ? '"Font Awesome 6 Brands"' : '"Font Awesome 6 Free"';
+      const cssFontWeight = (isBrand || isRegular) ? '400' : '900';
+
+      el.codeOutputItag.textContent = `<i class="${fullClass}"${state.fgColor !== '#ffffff' || transformStr ? ` style="color:${state.fgColor};${transformStr ? `transform:${transformStr};` : ''}"` : ''}></i>`;
+
+      const shapeRadiusMap = {
+        'rounded-sq': '24px',
+        'circle': '9999px',
+        'pill': '36px',
+        'sharp': '0px',
+        'frameless': '24px'
+      };
+      const effectiveBgCss = state.transparentBg || state.badgeShape === 'frameless' ? 'transparent' : state.bgColor;
+      const effectiveBorderCss = state.badgeShape === 'frameless' ? 'none' : undefined;
+      const effectiveShadowCss = state.badgeShape === 'frameless' ? 'none' : undefined;
+
+      el.previewBadgeBox.style.backgroundColor = effectiveBgCss;
+      el.previewBadgeBox.style.borderRadius = shapeRadiusMap[state.badgeShape] || '24px';
+      if (state.badgeShape === 'pill') {
+        el.previewBadgeBox.style.width = '8.5rem';
+        el.previewBadgeBox.style.height = '5.5rem';
+      } else {
+        el.previewBadgeBox.style.width = '7rem';
+        el.previewBadgeBox.style.height = '7rem';
+      }
+      if (effectiveBorderCss !== undefined) el.previewBadgeBox.style.border = effectiveBorderCss;
+      else el.previewBadgeBox.style.border = '';
+      if (effectiveShadowCss !== undefined) el.previewBadgeBox.style.boxShadow = effectiveShadowCss;
+      else el.previewBadgeBox.style.boxShadow = '';
+
+      el.liveHtmlButton.style.backgroundColor = state.transparentBg ? 'transparent' : state.bgColor;
+      el.liveHtmlButton.style.border = state.transparentBg ? `2px solid ${state.bgColor}` : 'none';
+      el.liveHtmlButton.classList.toggle('w-full', state.buttonWidthMode === 'full');
+      el.liveHtmlButton.classList.toggle('w-fit', state.buttonWidthMode === 'auto');
+
+      let cssText = `.icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: ${state.transparentBg ? 'transparent' : state.bgColor};
+}
+.icon::before {
+  font-family: ${cssFontFamily};
+  font-weight: ${cssFontWeight};
+  content: "\\${glyph.hex}";
+  color: ${state.fgColor};
+${transformStr ? `  transform: ${transformStr};
+` : ''}}`;
+
+      if (state.dualFaEnabled) {
+        const g2 = extractGlyphInfo(state.icon2Class || 'fa-solid fa-bolt');
+        const b2 = (state.icon2Class || '').includes('fa-brands');
+        const r2 = (state.icon2Class || '').includes('fa-regular');
+        const ff2 = b2 ? '"Font Awesome 6 Brands"' : '"Font Awesome 6 Free"';
+        const fw2 = (b2 || r2) ? '400' : '900';
+        const s2 = (state.icon2Scale / 100).toFixed(2);
+        const css2Transform = [
+          (state.dualBalanceX !== 0 || state.dualOffsetY !== 0) ? `translate(${state.dualBalanceX}px, ${state.dualOffsetY}px)` : '',
+          transformStr2,
+          `scale(${s2})`
+        ].filter(Boolean).join(' ');
+        cssText += `
+.icon::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ${ff2};
+  font-weight: ${fw2};
+  content: "\\${g2.hex}";
+  color: ${state.icon2Color};
+  transform: ${css2Transform};
+}`;
+      } else if (state.stackLayerEnabled) {
+        const subGlyph = extractGlyphInfo(state.subIconClass || 'fa-solid fa-bolt');
+        const subBrand = (state.subIconClass || '').includes('fa-brands');
+        const subReg = (state.subIconClass || '').includes('fa-regular');
+        const subFf = subBrand ? '"Font Awesome 6 Brands"' : '"Font Awesome 6 Free"';
+        const subFw = (subBrand || subReg) ? '400' : '900';
+        const subScaleRatio = Math.min(1.2, Math.max(0.25, (Number(state.subIconScale) || 55) / 100));
+        cssText += `
+.icon::after {
+  position: absolute;
+  right: -0.25em;
+  bottom: -0.25em;
+  font-family: ${subFf};
+  font-weight: ${subFw};
+  content: "\\${subGlyph.hex}";
+  color: #38bdf8;
+  transform: scale(${subScaleRatio.toFixed(2)});
+}`;
+      }
+
+      const animCssBlock1 = getAnimationCssSnippet(state.animation, '.icon');
+      const animCssBlock2 = state.dualFaEnabled ? getAnimationCssSnippet(state.animation2, '.icon::after') : '';
+      if (state.includeCssAnimation && (animCssBlock1 || animCssBlock2)) {
+        cssText += `\n\n/* CSS Animation Settings */\n${[animCssBlock1, animCssBlock2].filter(Boolean).join('\n')}`;
+      }
+
+      el.codeOutputCss.textContent = cssText;
+      el.codeOutputInput.textContent = `<input type="button" value="&#x${glyph.hex};  ${state.buttonLabel}" style="font-family:${cssFontFamily},sans-serif; font-weight:${cssFontWeight}; background:${state.bgColor}; color:${state.fgColor}; padding:10px 18px; border-radius:10px; border:none; cursor:pointer;" />`;
+
+      const fullClass2 = `${state.icon2Class || 'fa-solid fa-bolt'} ${state.animation2}`.trim();
+      const buttonCodeText = state.dualFaEnabled
+        ? `<button type="button" style="background:${state.transparentBg ? 'transparent' : state.bgColor}; color:${state.fgColor}; padding:10px 18px; border-radius:10px; border:${state.transparentBg ? `2px solid ${state.bgColor}` : 'none'}; font-weight:bold; display:inline-flex; align-items:center; gap:8px;">
+  <span style="position:relative; display:inline-flex; align-items:center; justify-content:center; width:1.5em; height:1.5em;">
+    <i class="${fullClass}" style="font-size:${i1Ratio}em;${btnI1Transform ? ` transform:${btnI1Transform};` : ''}"></i>
+    <i class="${fullClass2}" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:${state.icon2Color}; font-size:${i2Ratio}em;${btnI2Transform ? ` transform:${btnI2Transform};` : ''}"></i>
+  </span>
+  <span>${state.buttonLabel}</span>
+</button>`
+        : `<button type="button" style="background:${state.transparentBg ? 'transparent' : state.bgColor}; color:${state.fgColor}; padding:10px 18px; border-radius:10px; border:${state.transparentBg ? `2px solid ${state.bgColor}` : 'none'}; font-weight:bold; display:inline-flex; align-items:center; gap:8px;">
+  <i class="${fullClass}"${transformStr1 ? ` style="transform:${transformStr1};"` : ''}></i><span>${state.buttonLabel}</span>
+</button>`;
+
+      el.codeOutputButton.textContent = buttonCodeText;
+
+      const manifestObj = {
+        name: effectiveAppName,
+        short_name: effectiveAppName.slice(0, 12),
+        start_url: "./",
+        display: "standalone",
+        background_color: state.bgColor,
+        theme_color: state.bgColor,
+        icons: [{ src: pngUri, sizes: "512x512", type: "image/png" }]
+      };
+      const manifestB64 = btoa(unescape(encodeURIComponent(JSON.stringify(manifestObj))));
+      el.codeOutputManifest.textContent = `<link rel="icon" type="image/png" href="${pngUri}">\n<link rel="manifest" href="data:application/manifest+json;base64,${manifestB64}">`;
+
+      const extPath = (state.extPngPath || './icon-512.png').trim() || './icon-512.png';
+      const extManifestObj = {
+        name: effectiveAppName,
+        short_name: effectiveAppName.slice(0, 12),
+        start_url: "./",
+        display: "standalone",
+        background_color: state.bgColor,
+        theme_color: state.bgColor,
+        icons: [
+          { src: extPath, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+        ]
+      };
+      const extPwaText = `<!-- 1. HTMLの <head> 内に貼るタグ -->\n<link rel="icon" type="image/png" href="${extPath}">\n<link rel="apple-touch-icon" href="${extPath}">\n<link rel="manifest" href="./manifest.json">\n\n<!-- 2. manifest.json の中身 -->\n${JSON.stringify(extManifestObj, null, 2)}`;
+      const extOutEl = document.getElementById('codeOutputExtPwa');
+      if (extOutEl) {
+        extOutEl.textContent = extPwaText;
+      }
+
+      const appleTagText = `<link rel="apple-touch-icon" href="${pngUri}">`;
+      el.codeOutputApple.textContent = appleTagText;
+      el.codeOutputDataUriOnly.textContent = pngUri;
+
+      const solidBgButtonCode = `<button type="button" style="background-color:${state.bgColor}; color:${state.fgColor}; padding:10px 18px; border-radius:10px; border:none; font-weight:bold; display:inline-flex; align-items:center; gap:8px;">\n  <i class="${fullClass}"${transformStr1 ? ` style="transform:${transformStr1};"` : ''}></i><span>${state.buttonLabel}</span>\n</button>`;
+      const solidBgCssCode = `.icon-solid-bg {\n  background-color: ${state.bgColor} !important;\n  background-image: none !important;\n  color: ${state.fgColor};\n}`;
+      const csharpSnippet = `// C# (.NET MAUI / WinForms / WPF) Icon & Data URI Config\npublic static class AppIconConfig\n{\n    public const string AppName = "${effectiveAppName.replace(/"/g, '\\"')}";\n    public const string IconClass = "${state.iconClass}";\n    public const string SecondaryIconClass = "${state.icon2Class}";\n    public const string BackgroundHex = "${state.bgColor}";\n    public const string ForegroundHex = "${state.fgColor}";\n    public const string SecondaryColorHex = "${state.icon2Color}";\n    public const int PwaScalePercent = ${state.pwaScale};\n    public const string PngDataUri = "${pngUri}";\n    public const string SolidBackgroundPngDataUri = "${solidBgUri}";\n}`;
+
+      document.getElementById('printTime').textContent = getFormattedTimestamp();
+      document.getElementById('printAppName').textContent = effectiveAppName;
+      document.getElementById('printClass').textContent = state.iconClass;
+      document.getElementById('printClass2').textContent = state.dualFaEnabled ? state.icon2Class : (state.stackLayerEnabled ? state.subIconClass : '未使用');
+      document.getElementById('printPwaScale').textContent = `${state.pwaScale}% (上限86%・縮小専用)`;
+      document.getElementById('printBg').textContent = state.bgColor;
+      document.getElementById('printFg').textContent = state.fgColor;
+      document.getElementById('printFg2').textContent = state.icon2Color;
+      document.getElementById('printAnim').textContent = `${state.animation || 'なし'} (CSS反映: ${state.includeCssAnimation ? 'ON' : 'OFF'})`;
+
+      document.getElementById('printCodeFavicon').textContent = el.codeOutputManifest.textContent;
+      document.getElementById('printCodeSolidBg').textContent = `[背景色焼込・白抜き防止 Data URI]\n${solidBgUri}\n\n[背景色焼込・白抜き防止 CSS]\n${solidBgCssCode}\n\n[背景色焼込・白抜き防止 ボタン]\n${solidBgButtonCode}`;
+      document.getElementById('printCodeCss').textContent = cssText;
+      document.getElementById('printCodeHtmlTags').textContent = `[<i> タグ]\n${el.codeOutputItag.textContent}\n\n[<button> タグ]\n${buttonCodeText}\n\n[<input> コード]\n${el.codeOutputInput.textContent}`;
+      document.getElementById('printCodeMobileExt').textContent = `[iPhone Apple Touch Icon]\n${appleTagText}\n\n[外部画像PWA設定]\n${extPwaText}`;
+      document.getElementById('printCodeCsharp').textContent = csharpSnippet;
+      document.getElementById('printCodeDataUri').textContent = pngUri;
+
+      const printSolidImg = document.getElementById('printSolidBgImg');
+      if (printSolidImg) printSolidImg.src = solidBgUri;
+
+      el.printIconBadgeBox.style.backgroundColor = state.bgColor;
+      el.printReportIcon.className = state.iconClass;
+      el.printReportIcon.style.color = state.fgColor;
+    }
+
+    el.hideCurrentIconBtn.addEventListener('click', () => {
+      const targetCls = (state.dualFaEnabled && state.activeFaSlot === 2) ? state.icon2Class.trim() : state.iconClass.trim();
+      if (!targetCls) {
+        showToast('除外するアイコンが選択されていません');
+        return;
+      }
+      state.hiddenIcons.add(targetCls);
+      persistHiddenIcons(state.hiddenIcons);
+
+      const fallbackPool = getLoadableGachaPool();
+      const fallbackCls = (fallbackPool[0] && fallbackPool[0].c) || 'fa-solid fa-code';
+
+      if (state.dualFaEnabled && state.activeFaSlot === 2) {
+        state.icon2Class = fallbackCls;
+        const i2Input = document.getElementById('dualIcon2ClassInput');
+        if (i2Input) i2Input.value = state.icon2Class;
+        el.customClassInput.value = state.icon2Class;
+      } else {
+        state.iconClass = fallbackCls;
+        el.customClassInput.value = state.iconClass;
+      }
+      renderIconGrid(false);
+      updateAll();
+      showToast(`${targetCls} を除外しました`);
+    });
+
+    function runBulkExcludeBroken(sourceLabel = '一斉除外') {
+      detectBrokenIconsNow();
+
+      document.querySelectorAll('#iconGrid [data-fa-class]').forEach(btn => {
+        const cls = (btn.dataset.faClass || '').trim();
+        if (!cls) return;
+        const iconNode = btn.querySelector('i');
+        const txt = (btn.textContent || '').trim();
+        const rect = iconNode && iconNode.getBoundingClientRect ? iconNode.getBoundingClientRect() : null;
+        if (
+          /[\ufffd\u25a1\u2715\u2716\u00d7□✕×]/.test(txt) ||
+          (rect && (rect.width <= 0 || rect.height <= 0))
+        ) {
+          state.brokenIcons.add(cls);
+        }
+      });
+
+      let newlyExcluded = 0;
+      state.brokenIcons.forEach(cls => {
+        if (!state.hiddenIcons.has(cls)) {
+          state.hiddenIcons.add(cls);
+          newlyExcluded++;
+        }
+      });
+
+      if (state.hiddenIcons.size > 0 || state.brokenIcons.size > 0) {
+        state.hideBrokenBulk = true;
+      }
+      persistHiddenIcons(state.hiddenIcons);
+
+      const pool = getLoadableGachaPool();
+      const safeFallback = (pool[0] && pool[0].c) || 'fa-solid fa-code';
+      if (state.hiddenIcons.has(state.iconClass.trim())) {
+        state.iconClass = safeFallback;
+      }
+      if (state.hiddenIcons.has(state.icon2Class.trim())) {
+        const secondPick = (pool[1] && pool[1].c) || safeFallback;
+        state.icon2Class = secondPick;
+        const i2Input = document.getElementById('dualIcon2ClassInput');
+        if (i2Input) i2Input.value = state.icon2Class;
+      }
+      el.customClassInput.value = (state.dualFaEnabled && state.activeFaSlot === 2) ? state.icon2Class : state.iconClass;
+
+      updateBrokenIconsUi();
+      renderIconGrid(false);
+      updateAll();
+      showToast(
+        `[${sourceLabel}] 検知 ${state.brokenIcons.size}件を除外対象化（新規除外: ${newlyExcluded}件 / 累計除外: ${state.hiddenIcons.size}件）`
+      );
+    }
+
+    if (el.excludeAllBrokenBtn) {
+      el.excludeAllBrokenBtn.addEventListener('click', () => {
+        runBulkExcludeBroken('全体読込不良を除外');
+      });
+    }
+    if (el.bulkExcludeBrokenCatalogBtn) {
+      el.bulkExcludeBrokenCatalogBtn.addEventListener('click', () => {
+        runBulkExcludeBroken('一斉除外');
+      });
+    }
+
+    el.restoreHiddenIconsBtn.addEventListener('click', () => {
+      state.hiddenIcons.clear();
+      state.brokenIcons.clear();
+      state.hideBrokenBulk = false;
+      persistHiddenIcons(state.hiddenIcons);
+      renderIconGrid(false);
+      showToast('除外したアイコンをすべて復元しました');
+    });
+
+    if (el.toggleHideBrokenBtn) {
+      el.toggleHideBrokenBtn.addEventListener('click', () => {
+        detectBrokenIconsNow();
+        state.hideBrokenBulk = !state.hideBrokenBulk;
+        renderIconGrid(false);
+        showToast(
+          state.hideBrokenBulk
+            ? `描画不能グリフ (${state.brokenIcons.size}件) を一括非表示にしました`
+            : '描画不能グリフの一括非表示を解除しました'
+        );
+      });
+    }
+
+    document.querySelectorAll('.gacha-slot-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.gachaSlot || '1';
+        state.gachaTargetSlot = mode;
+        document.querySelectorAll('.gacha-slot-btn').forEach(b => {
+          const active = b.dataset.gachaSlot === mode;
+          b.className = active
+            ? 'gacha-slot-btn px-2 py-0.5 rounded bg-blue-700 text-white font-bold transition'
+            : `gacha-slot-btn px-2 py-0.5 rounded ${b.dataset.gachaSlot === 'both' ? 'text-cyan-300' : 'text-slate-300'} hover:text-white transition`;
+        });
+        if ((mode === '2' || mode === 'both') && !state.dualFaEnabled) {
+          const dChk = document.getElementById('dualFaCheckbox');
+          if (dChk) {
+            dChk.checked = true;
+            dChk.dispatchEvent(new Event('change'));
+          }
+        }
+        const names = { '1': '1つ目', '2': '2つ目', 'both': '1つ目＆2つ目両方' };
+        showToast(`ガチャ対象を「${names[mode]}」に設定しました`);
+      });
+    });
+
+    el.appNameInput.addEventListener('input', e => {
+      let v = e.target.value;
+      if (v.length > 12) {
+        v = v.slice(0, 12);
+        el.appNameInput.value = v;
+      }
+      state.appName = v;
+      el.appNameCount.textContent = `${state.appName.length} / 12`;
+      el.appNameCount.className = state.appName.length === 0
+        ? 'font-mono font-bold text-amber-400'
+        : 'font-mono font-bold text-emerald-400';
+      updateAll();
+    });
+
+    el.clearAppNameBtn.addEventListener('click', () => {
+      state.appName = '';
+      el.appNameInput.value = '';
+      el.appNameCount.textContent = '0 / 12';
+      el.appNameCount.className = 'font-mono font-bold text-amber-400';
+      el.appNameInput.focus();
+      updateAll();
+    });
+
+    el.iconSearch.addEventListener('input', e => {
+      state.search = e.target.value;
+      renderIconGrid(true);
+    });
+
+    el.clearSearchBtn.addEventListener('click', () => {
+      state.search = '';
+      el.iconSearch.value = '';
+      renderIconGrid(true);
+    });
+
+    el.loadMoreIconsBtn.addEventListener('click', () => {
+      renderedLimit += 180;
+      renderIconGrid(false);
+    });
+
+    document.querySelectorAll('.cat-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        state.category = tab.dataset.cat;
+        document.querySelectorAll('.cat-tab').forEach(t => t.className = 'cat-tab shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition');
+        tab.className = 'cat-tab shrink-0 px-2.5 py-1 rounded-lg bg-blue-700 text-white font-bold transition';
+        renderIconGrid(true);
+      });
+    });
+
+    el.applyCustomBtn.addEventListener('click', () => {
+      const val = el.customClassInput.value.trim();
+      if (val) {
+        if (state.dualFaEnabled && state.activeFaSlot === 2) {
+          state.icon2Class = val;
+          const i2Input = document.getElementById('dualIcon2ClassInput');
+          if (i2Input) i2Input.value = val;
+          showToast('2つ目アイコンに適用しました');
+        } else {
+          state.iconClass = val;
+          showToast('1つ目アイコンに適用しました');
+        }
+        renderIconGrid(false);
+        updateAll();
+      }
+    });
+
+    el.angleSlider.addEventListener('input', e => {
+      const val = Number(e.target.value);
+      if (state.dualFaEnabled && state.activeFaSlot === 2) {
+        state.angle2 = val;
+      } else {
+        state.angle = val;
+      }
+      el.angleValue.textContent = `${val}°`;
+      updateAll();
+    });
+
+    el.flipHBtn.addEventListener('click', () => {
+      if (state.dualFaEnabled && state.activeFaSlot === 2) {
+        state.flipH2 = !state.flipH2;
+        el.flipHBtn.classList.toggle('bg-blue-700', state.flipH2);
+        el.flipHBtn.classList.toggle('text-white', state.flipH2);
+      } else {
+        state.flipH = !state.flipH;
+        el.flipHBtn.classList.toggle('bg-blue-700', state.flipH);
+        el.flipHBtn.classList.toggle('text-white', state.flipH);
+      }
+      updateAll();
+    });
+
+    el.flipVBtn.addEventListener('click', () => {
+      if (state.dualFaEnabled && state.activeFaSlot === 2) {
+        state.flipV2 = !state.flipV2;
+        el.flipVBtn.classList.toggle('bg-blue-700', state.flipV2);
+        el.flipVBtn.classList.toggle('text-white', state.flipV2);
+      } else {
+        state.flipV = !state.flipV;
+        el.flipVBtn.classList.toggle('bg-blue-700', state.flipV);
+        el.flipVBtn.classList.toggle('text-white', state.flipV);
+      }
+      updateAll();
+    });
+
+    el.scaleSlider.addEventListener('input', e => {
+      state.scale = Number(e.target.value);
+      el.scaleValue.textContent = `${state.scale}%`;
+      updateAll();
+    });
+
+    el.pwaScaleSlider.addEventListener('input', e => setPwaScale(e.target.value));
+    el.stagePwaScaleSlider.addEventListener('input', e => setPwaScale(e.target.value));
+
+    const includeCssAnimToggle = document.getElementById('includeCssAnimToggle');
+    if (includeCssAnimToggle) {
+      includeCssAnimToggle.addEventListener('change', e => {
+        state.includeCssAnimation = e.target.checked;
+        updateAll();
+        showToast(state.includeCssAnimation ? 'CSSコードにアニメーションを含めます' : 'CSSコードのアニメーション出力をOFFにしました');
+      });
+    }
+
+    document.querySelectorAll('.anim-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (state.dualFaEnabled && state.activeFaSlot === 2) {
+          state.animation2 = btn.dataset.anim;
+        } else {
+          state.animation = btn.dataset.anim;
+        }
+        document.querySelectorAll('.anim-btn').forEach(b => {
+          b.className = 'anim-btn py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-mono border border-slate-700';
+        });
+        btn.className = 'anim-btn py-1 rounded-lg bg-blue-700 text-white text-[10px] font-mono font-semibold border border-cyan-400/50';
+        updateAll();
+      });
+    });
+
+    el.fgColorPicker.addEventListener('input', e => {
+      state.fgColor = e.target.value;
+      updateAll();
+    });
+
+    el.bgColorPicker.addEventListener('input', e => {
+      setBgColor(e.target.value, true);
+    });
+
+    el.bgHexInput.addEventListener('input', e => {
+      let raw = e.target.value;
+      if (raw && !raw.startsWith('#')) {
+        raw = '#' + raw;
+        el.bgHexInput.value = raw;
+      }
+      const norm = normalizeHexColor(raw);
+      if (norm) {
+        setBgColor(norm, false);
+      }
+    });
+
+    el.bgHexInput.addEventListener('blur', () => {
+      const norm = normalizeHexColor(el.bgHexInput.value);
+      el.bgHexInput.value = norm || state.bgColor;
+    });
+
+    el.bgHexInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        const norm = normalizeHexColor(el.bgHexInput.value);
+        if (norm) {
+          setBgColor(norm, true);
+          showToast(`背景カラー ${norm} を適用しました`);
+        } else {
+          showToast('有効な#HEXコードを入力してください (例: #1d4ed8)');
+        }
+      }
+    });
+
+    el.saveBgColorBtn.addEventListener('click', () => {
+      const targetHex = normalizeHexColor(el.bgHexInput.value) || state.bgColor;
+      setBgColor(targetHex, true);
+      const exists = state.savedPalette.some(c => c.toLowerCase() === targetHex.toLowerCase());
+      if (exists) {
+        showToast(`${targetHex} は既にパレットに保存済みです`);
+        return;
+      }
+      state.savedPalette.unshift(targetHex);
+      persistSavedPalette(state.savedPalette);
+      renderSavedPalette();
+      showToast(`${targetHex} をパレットに保存しました！`);
+    });
+
+    el.buttonLabelInput.addEventListener('input', e => {
+      state.buttonLabel = e.target.value;
+      updateAll();
+    });
+
+    document.querySelectorAll('.stage-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.stage;
+        document.querySelectorAll('.stage-tab').forEach(t => t.className = 'stage-tab px-2 py-0.5 rounded-md text-slate-400 hover:text-white transition');
+        tab.className = 'stage-tab px-2 py-0.5 rounded-md bg-blue-700 text-white font-bold transition';
+        document.getElementById('stageIconView').classList.toggle('hidden', target !== 'icon');
+        document.getElementById('stageButtonView').classList.toggle('hidden', target !== 'button');
+        document.getElementById('stagePwaView').classList.toggle('hidden', target !== 'pwa');
+      });
+    });
+
+    document.querySelectorAll('.code-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.codeTab;
+        document.querySelectorAll('.code-tab').forEach(t => t.className = 'code-tab py-1.5 px-0.5 rounded-md text-slate-400 hover:text-white transition text-center');
+        tab.className = 'code-tab py-1.5 px-0.5 rounded-md bg-blue-700 text-white transition text-center font-bold';
+        document.querySelectorAll('.code-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`panel-${target}`).classList.remove('hidden');
+      });
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.copyTarget);
+        if (target) copyTextToClipboard(target.textContent);
+      });
+    });
+
+    document.getElementById('gachaBtn').addEventListener('click', () => {
+      detectBrokenIconsNow();
+      updateBrokenIconsUi();
+      const pool = getLoadableGachaPool();
+      if (pool.length === 0) {
+        showToast(`抽選可能なアイコンがありません（除外済: ${state.hiddenIcons.size}件 / 不良: ${state.brokenIcons.size}件）`);
+        return;
+      }
+
+      const targetMode = state.gachaTargetSlot || '1';
+      if ((targetMode === '2' || targetMode === 'both') && !state.dualFaEnabled) {
+        state.dualFaEnabled = true;
+        const dChk = document.getElementById('dualFaCheckbox');
+        const dBox = document.getElementById('dualFaSettingsBox');
+        const cBar = document.getElementById('catalogSlotBar');
+        const fg2Btn = document.getElementById('colorTargetFg2Btn');
+        if (dChk) dChk.checked = true;
+        if (dBox) dBox.classList.remove('hidden');
+        if (cBar) cBar.classList.remove('hidden');
+        if (fg2Btn) fg2Btn.classList.remove('hidden');
+      }
+
+      let count = 0;
+      let lastPick1 = null;
+      let lastPick2 = null;
+      const angles = [0, 45, 90, 180, 270];
+
+      const pickCleanItem = () => {
+        const doubleMaskedPool = pool.filter(it =>
+          it &&
+          !state.hiddenIcons.has(it.c) &&
+          !state.brokenIcons.has(it.c)
+        );
+        const candidates = doubleMaskedPool.length > 0 ? doubleMaskedPool : pool;
+        return candidates[Math.floor(Math.random() * candidates.length)];
+      };
+
+      const timer = setInterval(() => {
+        const pick1 = pickCleanItem();
+        const pick2 = pickCleanItem();
+        lastPick1 = pick1;
+        lastPick2 = pick2;
+        const randAngle = angles[Math.floor(Math.random() * angles.length)];
+
+        if (targetMode === '1') {
+          state.iconClass = pick1.c;
+          state.angle = randAngle;
+          el.customClassInput.value = pick1.c;
+          el.angleSlider.value = state.angle;
+          el.angleValue.textContent = `${state.angle}°`;
+        } else if (targetMode === '2') {
+          state.icon2Class = pick2.c;
+          state.angle2 = randAngle;
+          const i2Input = document.getElementById('dualIcon2ClassInput');
+          if (i2Input) i2Input.value = pick2.c;
+          if (state.activeFaSlot === 2) {
+            el.customClassInput.value = pick2.c;
+            el.angleSlider.value = state.angle2;
+            el.angleValue.textContent = `${state.angle2}°`;
+          }
+        } else {
+          state.iconClass = pick1.c;
+          state.icon2Class = pick2.c;
+          state.angle = randAngle;
+          state.angle2 = angles[Math.floor(Math.random() * angles.length)];
+          const i2Input = document.getElementById('dualIcon2ClassInput');
+          if (i2Input) i2Input.value = pick2.c;
+          if (state.activeFaSlot === 2) {
+            el.customClassInput.value = pick2.c;
+            el.angleSlider.value = state.angle2;
+            el.angleValue.textContent = `${state.angle2}°`;
+          } else {
+            el.customClassInput.value = pick1.c;
+            el.angleSlider.value = state.angle;
+            el.angleValue.textContent = `${state.angle}°`;
+          }
+        }
+
+        renderIconGrid(false);
+        updateAll();
+        count++;
+        if (count > 10) {
+          clearInterval(timer);
+          const exclNote = ` [除外${state.hiddenIcons.size}件・不良${state.brokenIcons.size}件除外済]`;
+          if (targetMode === '1') {
+            showToast(`1つ目ガチャ決定: ${lastPick1.n}${exclNote}`);
+          } else if (targetMode === '2') {
+            showToast(`2つ目ガチャ決定: ${lastPick2.n}${exclNote}`);
+          } else {
+            showToast(`2重ガチャ決定: ${lastPick1.n} ＋ ${lastPick2.n}${exclNote}`);
+          }
+        }
+      }, 60);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      state.iconClass = 'fa-solid fa-code';
+      state.angle = 0;
+      state.flipH = false;
+      state.flipV = false;
+      state.angle2 = 0;
+      state.flipH2 = false;
+      state.flipV2 = false;
+      state.animation2 = '';
+      state.dualBalanceX = 0;
+      state.dualOffsetY = 0;
+      state.scale = 100;
+      state.pwaScale = 86;
+      state.animation = '';
+      state.includeCssAnimation = true;
+      state.fgColor = '#ffffff';
+      state.bgColor = '#1d4ed8';
+      state.buttonLabel = 'DEPLOY SYSTEM';
+
+      const incAnimChk = document.getElementById('includeCssAnimToggle');
+      if (incAnimChk) incAnimChk.checked = true;
+      el.customClassInput.value = state.iconClass;
+      el.angleSlider.value = 0;
+      el.angleValue.textContent = '0°';
+      el.scaleSlider.value = 100;
+      el.scaleValue.textContent = '100%';
+      el.pwaScaleSlider.value = 86;
+      el.pwaScaleValue.textContent = '86%';
+      el.stagePwaScaleSlider.value = 86;
+      el.stagePwaScaleValue.textContent = '86%';
+      el.fgColorPicker.value = '#ffffff';
+      el.bgColorPicker.value = '#1d4ed8';
+      el.bgHexInput.value = '#1d4ed8';
+      el.buttonLabelInput.value = 'DEPLOY SYSTEM';
+      el.flipHBtn.classList.remove('bg-blue-700', 'text-white');
+      el.flipVBtn.classList.remove('bg-blue-700', 'text-white');
+
+      renderSavedPalette();
+      renderIconGrid(true);
+      updateAll();
+      showToast('リセットしました！');
+    });
+
+    document.getElementById('shareApiBtn').addEventListener('click', async () => {
+      const ts = getFormattedTimestamp();
+      const effectiveAppName = state.appName.trim() || 'HondaApp';
+      if (navigator.share) {
+        try {
+          const res = await fetch(state.latestPngDataUrl);
+          const blob = await res.blob();
+          const file = new File([blob], 'honda-osamu-icon.png', { type: 'image/png' });
+
+          const shareText = [
+            `[${ts}] HONDA-OSAMU STUDIO V20.0`,
+            `AppName: ${effectiveAppName}`,
+            `IconClass: ${state.iconClass}`,
+            `PWAScale: ${state.pwaScale}%`,
+            `BgColor: ${state.bgColor} / FgColor: ${state.fgColor}`,
+            `--- PWA Data URI ---`,
+            state.latestPngDataUrl
+          ].join('\n');
+
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: effectiveAppName,
+              text: shareText,
+              files: [file]
+            });
+            showToast('画像＋全データURI情報を共有しました！');
+            return;
+          }
+
+          await navigator.share({
+            title: effectiveAppName,
+            text: shareText
+          });
+          showToast('情報を共有しました！');
+        } catch (err) {
+          if (err.name !== 'AbortError') showToast('共有がキャンセルされました');
+        }
+      } else {
+        copyTextToClipboard(state.latestPngDataUrl);
+        showToast('WebShare非対応のためData URIをコピーしました');
+      }
+    });
+
+    document.getElementById('pdfExportBtn').addEventListener('click', () => {
+      try {
+        updateAll();
+        window.print();
+        showToast('全設定・全コード展開PDF印刷ダイアログを起動しました！');
+      } catch (err) {
+        showToast('PDF出力に失敗しました');
+      }
+    });
+
+    document.getElementById('downloadPngBtn').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = state.latestPngDataUrl;
+      const slug = state.iconClass.split(' ').pop().replace('fa-', '');
+      a.download = `honda-osamu-${slug}-512-p${state.pwaScale}.png`;
+      a.click();
+      showToast(`512×512 PNG (${state.pwaScale}%) をダウンロードしました！`);
+    });
+
+    const transparentBgToggle = document.getElementById('transparentBgToggle');
+    const badgeShapeSelect = document.getElementById('badgeShapeSelect');
+    const stackLayerToggle = document.getElementById('stackLayerToggle');
+    const stackControlsBox = document.getElementById('stackControlsBox');
+    const subIconClassInput = document.getElementById('subIconClassInput');
+    const subIconScaleInput = document.getElementById('subIconScaleInput');
+
+    if (transparentBgToggle) {
+      transparentBgToggle.addEventListener('change', e => {
+        state.transparentBg = e.target.checked;
+        updateAll();
+      });
+    }
+    if (badgeShapeSelect) {
+      badgeShapeSelect.addEventListener('change', e => {
+        state.badgeShape = e.target.value;
+        updateAll();
+      });
+    }
+    document.querySelectorAll('.btn-width-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        state.buttonWidthMode = tab.dataset.btnWidth;
+        document.querySelectorAll('.btn-width-tab').forEach(t => {
+          t.className = 'btn-width-tab px-2 py-0.5 rounded text-slate-400 hover:text-white transition';
+        });
+        tab.className = 'btn-width-tab px-2 py-0.5 rounded bg-blue-700 text-white font-bold transition';
+        updateAll();
+      });
+    });
+    if (stackLayerToggle) {
+      stackLayerToggle.addEventListener('change', e => {
+        state.stackLayerEnabled = e.target.checked;
+        if (stackControlsBox) stackControlsBox.classList.toggle('hidden', !state.stackLayerEnabled);
+        updateAll();
+      });
+    }
+    if (subIconClassInput) {
+      subIconClassInput.addEventListener('input', e => {
+        state.subIconClass = e.target.value;
+        updateAll();
+      });
+    }
+    if (subIconScaleInput) {
+      subIconScaleInput.addEventListener('input', e => {
+        state.subIconScale = e.target.value;
+        updateAll();
+      });
+    }
+
+    document.querySelectorAll('.color-target-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setColorTargetMode(btn.dataset.colorTarget);
+      });
+    });
+
+    document.querySelectorAll('.fa-slot-btn, .fa-slot-card').forEach(node => {
+      node.addEventListener('click', () => {
+        setActiveFaSlot(Number(node.dataset.faSlot));
+      });
+    });
+
+    const dualFaCheckbox = document.getElementById('dualFaCheckbox');
+    const dualFaSettingsBox = document.getElementById('dualFaSettingsBox');
+    const catalogSlotBar = document.getElementById('catalogSlotBar');
+    const colorTargetFg2Btn = document.getElementById('colorTargetFg2Btn');
+    const icon1ScaleSlider = document.getElementById('icon1ScaleSlider');
+    const icon2ScaleSlider = document.getElementById('icon2ScaleSlider');
+    const dualIcon2ClassInput = document.getElementById('dualIcon2ClassInput');
+    const dualIcon2ColorPicker = document.getElementById('dualIcon2ColorPicker');
+    const dualBalanceSlider = document.getElementById('dualBalanceSlider');
+    const dualOffsetYSlider = document.getElementById('dualOffsetYSlider');
+
+    if (dualFaCheckbox) {
+      dualFaCheckbox.addEventListener('change', e => {
+        state.dualFaEnabled = e.target.checked;
+        if (dualFaSettingsBox) dualFaSettingsBox.classList.toggle('hidden', !state.dualFaEnabled);
+        if (catalogSlotBar) catalogSlotBar.classList.toggle('hidden', !state.dualFaEnabled);
+        if (colorTargetFg2Btn) colorTargetFg2Btn.classList.toggle('hidden', !state.dualFaEnabled);
+        if (!state.dualFaEnabled) {
+          state.activeFaSlot = 1;
+          if (state.colorTarget === 'fg2') setColorTargetMode('fg');
+        } else {
+          setActiveFaSlot(2);
+        }
+        renderIconGrid(false);
+        updateAll();
+      });
+    }
+    if (dualOffsetYSlider) {
+      dualOffsetYSlider.addEventListener('input', e => {
+        state.dualOffsetY = Number(e.target.value);
+        const lbl = document.getElementById('dualOffsetYVal');
+        if (lbl) lbl.textContent = `${state.dualOffsetY >= 0 ? '+' : ''}${state.dualOffsetY}px`;
+        updateAll();
+      });
+    }
+    if (icon1ScaleSlider) {
+      icon1ScaleSlider.addEventListener('input', e => {
+        state.icon1Scale = Number(e.target.value);
+        const lbl = document.getElementById('icon1ScaleVal');
+        if (lbl) lbl.textContent = `${state.icon1Scale}%`;
+        updateAll();
+      });
+    }
+    if (icon2ScaleSlider) {
+      icon2ScaleSlider.addEventListener('input', e => {
+        state.icon2Scale = Number(e.target.value);
+        const lbl = document.getElementById('icon2ScaleVal');
+        if (lbl) lbl.textContent = `${state.icon2Scale}%`;
+        updateAll();
+      });
+    }
+    if (dualIcon2ClassInput) {
+      dualIcon2ClassInput.addEventListener('input', e => {
+        state.icon2Class = e.target.value.trim();
+        if (state.activeFaSlot === 2) el.customClassInput.value = state.icon2Class;
+        renderIconGrid(false);
+        updateAll();
+      });
+    }
+    if (dualIcon2ColorPicker) {
+      dualIcon2ColorPicker.addEventListener('input', e => {
+        state.icon2Color = e.target.value;
+        if (state.colorTarget === 'fg2') {
+          el.bgColorPicker.value = state.icon2Color;
+          el.bgHexInput.value = state.icon2Color;
+        }
+        renderSavedPalette();
+        updateAll();
+      });
+    }
+    if (dualBalanceSlider) {
+      dualBalanceSlider.addEventListener('input', e => {
+        state.dualBalanceX = Number(e.target.value);
+        const lbl = document.getElementById('dualBalanceVal');
+        if (lbl) lbl.textContent = `${state.dualBalanceX >= 0 ? '+' : ''}${state.dualBalanceX}px`;
+        updateAll();
+      });
+    }
+
+    const dualCenterResetBtn = document.getElementById('dualCenterResetBtn');
+    if (dualCenterResetBtn) {
+      dualCenterResetBtn.addEventListener('click', () => {
+        state.dualBalanceX = 0;
+        state.dualOffsetY = 0;
+        if (dualBalanceSlider) dualBalanceSlider.value = 0;
+        if (dualOffsetYSlider) dualOffsetYSlider.value = 0;
+        const bx = document.getElementById('dualBalanceVal');
+        const by = document.getElementById('dualOffsetYVal');
+        if (bx) bx.textContent = '0px';
+        if (by) by.textContent = '0px';
+        updateAll();
+        showToast('1つ目と2つ目の中心を(0, 0)に揃えました！');
+      });
+    }
+
+    const extPngPathInput = document.getElementById('extPngPathInput');
+    if (extPngPathInput) {
+      extPngPathInput.addEventListener('input', e => {
+        state.extPngPath = e.target.value;
+        updateAll();
+      });
+    }
+    const downloadPngBtn2 = document.getElementById('downloadPngBtn2');
+    if (downloadPngBtn2) {
+      downloadPngBtn2.addEventListener('click', () => {
+        document.getElementById('downloadPngBtn').click();
+      });
+    }
+
+    window.addEventListener('load', () => {
+      renderSavedPalette();
+      renderIconGrid(true);
+      updateAll();
+
+      const bootWithFonts = async () => {
+        try {
+          await harvestAllFontAwesomeIcons();
+        } catch (e) {
+          console.warn('Font harvest fallback:', e);
+        }
+        renderIconGrid(true);
+        detectBrokenIconsNow();
+        renderIconGrid(false);
+        updateAll();
+      };
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          bootWithFonts();
+        });
+      } else {
+        setTimeout(bootWithFonts, 400);
+      }
+    });
+  </script>
+</body>
+</html>
